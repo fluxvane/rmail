@@ -1,0 +1,65 @@
+# Sending a message: the undo pill, notices while offline and when it fails, and what the
+# composer says when it can't be sent yet.
+
+# The undo pill while a sent message can still be taken back.
+sending-sending = Надсилання…
+sending-sent = Лист надіслано.
+# { $subject } is the message's subject, shortened.
+sending-sent-waiting = Надіслано «{ $subject }», що чекав у черзі.
+
+# Send, while the From address is changing and the files are still being moved.
+sending-moving-attachments = Вкладення ще переміщуються до вибраного облікового запису. Спробуйте ще раз за мить.
+sending-empty = Спершу напишіть тему або текст листа.
+sending-too-large = Загальний розмір вкладень не може перевищувати 25 МБ.
+sending-sample-mode = Демо-режим: лист нікуди не надіслано.
+sending-not-connected = Цей обліковий запис не підключено. Спробуйте ще раз за мить.
+# { $error } is the server's or the system's own explanation, in English.
+sending-not-sent-error = Не надіслано: { $error }
+
+# Offline
+sending-offline-queued = Ви офлайн. Лист буде надіслано, коли з’єднання відновиться.
+sending-offline-not-kept = Ви офлайн, і лист не можна зберегти на цьому { -device }. Не виходьте з програми, доки його не буде надіслано.
+sending-busy-queued = Поштовий сервер зараз зайнятий. Лист буде надіслано трохи згодом.
+sending-when-account-opens = «{ $subject }» буде надіслано, коли ви наступного разу відкриєте його обліковий запис.
+
+# Back online after waiting. { $unsure } is "yes" when the message may already have gone
+# out; { $saved } is "yes" when it was saved to Drafts.
+sending-back-online = Знову онлайн.
+sending-back-online-kept =
+    Знову онлайн. «{ $subject }»: { $unsure ->
+        [yes] можливо, уже надіслано, перевірте «Надіслані»
+       *[no] не вдалося надіслати
+    }. { $saved ->
+        [yes] Лист у «Чернетках».
+       *[no] Він зберігається на цьому { -device }.
+    }
+sending-back-online-sent =
+    { $n ->
+        [one] Знову онлайн. Надіслано { $n } лист, що чекав.
+        [few] Знову онлайн. Надіслано { $n } листи, що чекали.
+        [many] Знову онлайн. Надіслано { $n } листів, що чекали.
+       *[other] Знову онлайн. Надіслано { $n } листа, що чекали.
+    }
+# Changes (archive, read, labels…) the server refused, set aside after a few tries.
+sending-set-aside =
+    { $n ->
+        [1] Знову онлайн. Одну зміну не вдалося внести на сервері.
+        [one] Знову онлайн. { $n } зміну не вдалося внести на сервері.
+        [few] Знову онлайн. { $n } зміни не вдалося внести на сервері.
+        [many] Знову онлайн. { $n } змін не вдалося внести на сервері.
+       *[other] Знову онлайн. { $n } зміни не вдалося внести на сервері.
+    }
+
+# A message that could not be sent.
+sending-maybe-sent = «{ $subject }», можливо, уже надіслано: перевірте «Надіслані», перш ніж надсилати знову.
+sending-not-sent = «{ $subject }» не надіслано.
+# { $why } is one of the sentences above; these say where the message is now.
+sending-why-in-drafts = { $why } Лист у «Чернетках».
+sending-why-kept = { $why } Він зберігається на цьому { -device }.
+sending-why-lost = { $why } Його не вдалося ніде зберегти, тож після виходу він буде втрачений.
+
+# A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
+sending-a-message = Лист
+sending-quoted-subject = «{ $subject }»
+sending-quit-writing = { $what } не було дописано, коли Nimbra закрилася.
+sending-quit-unscheduled = { $what } не було заплановано до закриття Nimbra.

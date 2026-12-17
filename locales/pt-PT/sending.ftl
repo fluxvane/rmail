@@ -1,0 +1,60 @@
+# Sending a message: the undo pill, notices while offline and when it fails, and what the
+# composer says when it can't be sent yet.
+
+# The undo pill while a sent message can still be taken back.
+sending-sending = A enviar…
+sending-sent = Mensagem enviada.
+# { $subject } is the message's subject, shortened.
+sending-sent-waiting = “{ $subject }”, que estava em espera, foi enviada.
+
+# Send, while the From address is changing and the files are still being moved.
+sending-moving-attachments = Os anexos ainda estão a passar para a conta escolhida. Tente novamente daqui a pouco.
+sending-empty = Escreva primeiro um assunto ou uma mensagem.
+sending-too-large = Os anexos podem ter 25 MB no total.
+sending-sample-mode = Modo de exemplo: a mensagem não foi enviada.
+sending-not-connected = Essa conta não está ligada. Tente novamente daqui a pouco.
+# { $error } is the server's or the system's own explanation, in English.
+sending-not-sent-error = Não enviada: { $error }
+
+# Offline
+sending-offline-queued = Sem ligação. A mensagem será enviada quando a ligação voltar.
+sending-offline-not-kept = Sem ligação, e não é possível guardar a mensagem neste { -device }. Não saia até ela ser enviada.
+sending-busy-queued = O servidor de correio está ocupado. A mensagem será enviada dentro de momentos.
+sending-when-account-opens = “{ $subject }” será enviada da próxima vez que abrir a respetiva conta.
+
+# Back online after waiting. { $unsure } is "yes" when the message may already have gone
+# out; { $saved } is "yes" when it was saved to Drafts.
+sending-back-online = Ligação restabelecida.
+sending-back-online-kept =
+    Ligação restabelecida. “{ $subject }” { $unsure ->
+        [yes] pode já ter sido enviada: veja em Enviados
+       *[no] não pôde ser enviada
+    }. { $saved ->
+        [yes] Está em Rascunhos.
+       *[no] Está guardada neste { -device }.
+    }
+sending-back-online-sent =
+    { $n ->
+        [one] Ligação restabelecida. Foi enviada { $n } mensagem em espera.
+       *[other] Ligação restabelecida. Foram enviadas { $n } mensagens em espera.
+    }
+# Changes (archive, read, labels…) the server refused, set aside after a few tries.
+sending-set-aside =
+    { $n ->
+        [one] Ligação restabelecida. Não foi possível aplicar uma alteração no servidor.
+       *[other] Ligação restabelecida. Não foi possível aplicar { $n } alterações no servidor.
+    }
+
+# A message that could not be sent.
+sending-maybe-sent = “{ $subject }” pode já ter sido enviada: veja em Enviados antes de a enviar de novo.
+sending-not-sent = “{ $subject }” não foi enviada.
+# { $why } is one of the sentences above; these say where the message is now.
+sending-why-in-drafts = { $why } Está em Rascunhos.
+sending-why-kept = { $why } Está guardada neste { -device }.
+sending-why-lost = { $why } Não foi possível guardá-la em lado nenhum, por isso perde-se ao sair.
+
+# A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
+sending-a-message = Uma mensagem
+sending-quoted-subject = “{ $subject }”
+sending-quit-writing = { $what } estava a ser escrita quando o Nimbra fechou.
+sending-quit-unscheduled = { $what } não foi agendada antes de o Nimbra fechar.

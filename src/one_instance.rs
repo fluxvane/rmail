@@ -1,0 +1,268 @@
+//! One Nimbra at a time for each user. Two copies would open the same encrypted stores and
+//! settings at once. A Mac never starts a second copy of an app (Launch Services brings
+//! the running one forward). On Windows a second launch (the Start menu, a shortcut, a
+//! `mailto:` link) would, so it brings the running one's window forward and ends, handing
+//! it the link it was started with (a click on a notification, an email link) if it was.
+//! Linux does the same over a socket.
+
+/// Whether this is the only Nimbra running for this user. When it is not, the running one
+/// has been brought forward and this one should end without opening anything.
+pub fn claim() -> bool {
+    platform::claim()
+}
+
+/// The longest `mailto:` link taken from a launch or a second Nimbra.
+#[cfg(any(target_os = "windows", target_os = "linux", test))]
+pub const LINK_MOST: usize = 8 * 1024;
+
+/// At most this many links are taken from one launch.
+#[cfg(any(target_os = "windows", target_os = "linux", test))]
+const MOST_LINKS: usize = 16;
+
+/// The `mailto:` links among a launch's arguments (or a second Nimbra's message): nothing
+/// else is ever acted on.
+#[cfg(any(target_os = "windows", target_os = "linux", test))]
+pub fn links_in(args: impl Iterator<Item = String>) -> Vec<String> {
+    args.filter(|arg| arg.len() <= LINK_MOST && crate::mailto::is_mailto(arg))
+        .take(MOST_LINKS)
+        .collect()
+}
+
+#[cfg(target_os = "windows")]
+mod platform {
+    use windows::Win32::Foundation::{ERROR_ALREADY_EXISTS, GetLastError};
+    use windows::Win32::System::Threading::CreateMutexW;
+    use windows::Win32::UI::WindowsAndMessaging::{
+        FindWindowW, IsIconic, IsWindowVisible, SW_RESTORE, SW_SHOW, SetForegroundWindow,
+        ShowWindow,
+    };
+    use windows::core::w;
+
+    use crate::integration::{Event, post};
+
+    pub fn claim() -> bool {
+        // Started for an email link (Windows' mail app is Nimbra: `mail_app_windows`).
+        let mailto = super::links_in(std::env::args().skip(1)).into_iter().next();
+        // Named in this sign-in session only (`Local\`): another user on the PC runs their own.
+        // SAFETY: plain Win32 calls with constant strings.
+        let mutex = unsafe { CreateMutexW(None, true, w!("Local\\Nimbra.OneInstance")) };
+        // The handle is never closed: the mutex is held until the process ends, when Windows
+        // lets it go.
+        if mutex.is_err() || unsafe { GetLastError() } != ERROR_ALREADY_EXISTS {
+            // The only one, or cannot tell: better to run than to refuse to start. The link
+            // waits in `integration` until the app reads it.
+            if let Some(link) = mailto {
+                post(Event::OpenUrls(vec![link]));
+            }
+            return true;
+        }
+        // To the running one's link window (`notify::forward`), which takes a `nimbra:` link
+        // from a notification or a `mailto:` one.
+        let handed = crate::notify::launch_link()
+            .or(mailto)
+            .is_some_and(|link| crate::notify::forward(&link));
+        if !handed {
+            bring_forward();
+        }
+        false
+    }
+
+    /// The running Nimbra's main window (GPUI's window class, titled Nimbra), restored if
+    /// minimized and put in front. A launch from the Start menu may put a window in front.
+    fn bring_forward() {
+        // SAFETY: plain Win32 calls on a window handle Windows just gave.
+        unsafe {
+            let Ok(window) = FindWindowW(w!("Zed::Window"), w!("Nimbra")) else {
+                return;
+            };
+            // Hidden in the tray (`tray`): shown again.
+            if !IsWindowVisible(window).as_bool() {
+                let _ = ShowWindow(window, SW_SHOW);
+            }
+            if IsIconic(window).as_bool() {
+                let _ = ShowWindow(window, SW_RESTORE);
+            }
+            let _ = SetForegroundWindow(window);
+        }
+    }
+}
+
+/// Linux: the running Nimbra listens on a Unix socket in the user's runtime folder (only
+/// they can reach it); a second one hands it the `mailto:` links it was started with (from
+/// the desktop's mail handler), which also brings its window forward, and ends. It hands
+/// over its activation token too (`TOKEN`), which lets the window come forward on Wayland
+/// rather than only be marked as wanting attention.
+#[cfg(target_os = "linux")]
+mod platform {
+    use std::io::{Read, Write};
+    use std::os::unix::fs::{DirBuilderExt, MetadataExt, PermissionsExt};
+    use std::os::unix::net::{UnixListener, UnixStream};
+    use std::path::PathBuf;
+
+    use crate::integration::{Event, post};
+
+    use super::links_in;
+
+    /// At most this much is read from a second Nimbra: a few links.
+    const MOST: u64 = 64 * 1024;
+    /// A line that hands over the second launch's activation token (`activation`). Not a
+    /// link, so a Nimbra from before it took tokens passes over it.
+    const TOKEN: &str = "activation-token ";
+
+    pub fn claim() -> bool {
+        let links = links_in(std::env::args().skip(1));
+        let Some(socket) = socket() else {
+            // Cannot tell: better to run than to refuse to start.
+            post(Event::OpenUrls(links));
+            return true;
+        };
+        if hand_over(&socket, &links, crate::activation::from_launch()) {
+            return false;
+        }
+        // None listening there: what is left is from a Nimbra that has ended.
+        let _ = std::fs::remove_file(&socket);
+        match UnixListener::bind(&socket) {
+            Ok(listener) => listen(listener),
+            // Another one started at the same moment and took it.
+            Err(_) if hand_over(&socket, &links, crate::activation::from_launch()) => {
+                return false;
+            }
+            Err(_) => {}
+        }
+        if !links.is_empty() {
+            post(Event::OpenUrls(links));
+        }
+        true
+    }
+
+    /// Sends `links` (none: only to come forward), and the activation `token` to come
+    /// forward with, to the Nimbra listening at `socket`. Whether one was.
+    fn hand_over(socket: &std::path::Path, links: &[String], token: Option<String>) -> bool {
+        let Ok(mut stream) = UnixStream::connect(socket) else {
+            return false;
+        };
+        stream.write_all(message(links, token).as_bytes()).is_ok()
+    }
+
+    /// What a second launch sends: its links, a line each, then its token's line.
+    pub(super) fn message(links: &[String], token: Option<String>) -> String {
+        let mut message = links.join("\n");
+        message.push('\n');
+        if let Some(token) = token.filter(|token| crate::activation::usable(token)) {
+            message.push_str(TOKEN);
+            message.push_str(&token);
+            message.push('\n');
+        }
+        message
+    }
+
+    /// The token in a second launch's message, if it sent one.
+    pub(super) fn token_in(message: &str) -> Option<&str> {
+        message.lines().find_map(|line| line.strip_prefix(TOKEN))
+    }
+
+    fn listen(listener: UnixListener) {
+        std::thread::Builder::new()
+            .name("nimbra-one-instance".into())
+            .spawn(move || {
+                for stream in listener.incoming().flatten() {
+                    let mut text = String::new();
+                    if stream.take(MOST).read_to_string(&mut text).is_err() {
+                        continue;
+                    }
+                    // Kept before the window is brought forward for the links.
+                    if let Some(token) = token_in(&text) {
+                        crate::activation::offer(token);
+                    }
+                    post(Event::OpenUrls(links_in(text.lines().map(str::to_string))));
+                }
+            })
+            .ok();
+    }
+
+    /// The socket's path, in a folder of this user's only. Inside Flatpak, the app's own
+    /// folder there, which every copy of the app shares.
+    fn socket() -> Option<PathBuf> {
+        let runtime = PathBuf::from(std::env::var_os("XDG_RUNTIME_DIR")?);
+        if !runtime.is_absolute() {
+            return None;
+        }
+        let folder = if std::path::Path::new("/.flatpak-info").exists() {
+            runtime.join("app").join(crate::freedesktop::APP_ID)
+        } else {
+            runtime.join(crate::freedesktop::APP_ID)
+        };
+        std::fs::DirBuilder::new()
+            .recursive(true)
+            .mode(0o700)
+            .create(&folder)
+            .ok()?;
+        // Ours, and no one else's to open.
+        let meta = std::fs::metadata(&folder).ok()?;
+        // SAFETY: getuid has no preconditions and cannot fail.
+        if meta.uid() != unsafe { libc::getuid() } || meta.permissions().mode() & 0o077 != 0 {
+            return None;
+        }
+        Some(folder.join("instance"))
+    }
+}
+
+#[cfg(not(any(target_os = "windows", target_os = "linux")))]
+mod platform {
+    /// macOS keeps one copy itself.
+    pub fn claim() -> bool {
+        true
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::{LINK_MOST, links_in};
+
+    #[test]
+    fn only_mail_links_are_taken_from_a_launch() {
+        let args = ["--foo", "mailto:a@b.c", "https://x.y", "MAILTO:c@d.e"].map(String::from);
+        assert_eq!(
+            links_in(args.into_iter()),
+            vec!["mailto:a@b.c".to_string(), "MAILTO:c@d.e".to_string()]
+        );
+    }
+
+    #[test]
+    fn what_could_pass_for_a_mail_link_is_not_taken() {
+        // Windows starts Nimbra with `"%1"`: never a flag, a scheme that only starts like
+        // `mailto:`, a link with it further in, a `nimbra:` link (the notifications' own
+        // check takes those), or one too long.
+        let too_long = format!("mailto:{}@b.c", "a".repeat(LINK_MOST));
+        let args = [
+            "--at-login",
+            "mailto",
+            "mailtox:a@b.c",
+            " mailto:a@b.c",
+            "nimbra:notification?id=1",
+            "https://example.com/?mailto:a@b.c",
+            &too_long,
+        ]
+        .map(String::from);
+        assert!(links_in(args.into_iter()).is_empty());
+        // Only so many from one launch.
+        let many = (0..40).map(|n| format!("mailto:{n}@b.c"));
+        assert_eq!(links_in(many).len(), 16);
+    }
+
+    #[cfg(target_os = "linux")]
+    #[test]
+    fn a_second_launch_hands_over_its_links_and_token() {
+        use super::platform::{message, token_in};
+        let links = vec!["mailto:a@b.c".to_string()];
+        let sent = message(&links, Some("4f1c-9b0d".into()));
+        assert_eq!(sent, "mailto:a@b.c\nactivation-token 4f1c-9b0d\n");
+        assert_eq!(token_in(&sent), Some("4f1c-9b0d"));
+        // The token's line is no link.
+        assert_eq!(links_in(sent.lines().map(str::to_string)), links);
+        // None, or one that could not be a token: only the links.
+        assert_eq!(message(&links, None), "mailto:a@b.c\n");
+        assert_eq!(message(&[], Some("two words".into())), "\n");
+        assert_eq!(token_in("mailto:a@b.c\n"), None);
+    }
+}

@@ -1,0 +1,126 @@
+# The message list: its header, rows, selection and empty states.
+
+## Threads picked: the toolbar that takes the list header's place
+
+# Every thread of the list is picked; { $n } is how many.
+list-all-selected = Të { $n } të zgjedhura
+# Some threads are picked; { $n } is how many.
+list-selected = { $n } të zgjedhura
+list-select-all = Zgjidhi të gjitha
+list-clear-selection = Hiq përzgjedhjen
+# Select all stops at a limit. { $count } is that number, written with its thousands separator.
+list-selected-first =
+    { $n ->
+        [one] U zgjodh biseda e parë ({ $count }).
+       *[other] U zgjodhën { $count } bisedat e para.
+    }
+# The heading beside the list when several threads are picked.
+list-bulk-selected =
+    { $n ->
+        [one] { $n } bisedë, e zgjedhur
+       *[other] { $n } biseda, të zgjedhura
+    }
+
+## Actions on picked threads, and on a row's hover buttons
+
+list-mark-done = Shëno si të kryer
+list-move-to-inbox = Zhvendos te kutia hyrëse
+list-read-or-unread = E lexuar ose e palexuar
+list-star = Yll
+list-label = Etiketë
+list-move-to = Zhvendos te
+list-snooze = Shtyj
+list-spam = Spam
+list-trash = Kosh
+list-select = Zgjidh
+list-deselect = Hiq zgjedhjen
+list-saving-to-drafts = Po ruhet te Skicat
+list-scheduled-to-send = Planifikuar për dërgim
+list-remind-if-no-reply = Më kujto nëse s’ka përgjigje brenda 3 ditëve
+
+## Pull to refresh
+
+list-pull-to-refresh = Tërhiqni për të rifreskuar
+list-release-to-refresh = Lëshoni për të rifreskuar
+list-checking-for-mail = Po kontrollohet posta…
+# Shown when a refresh has finished.
+list-pull-done = Gati
+
+## The list's header
+
+# Filter: every thread.
+list-filter-all = Të gjitha
+# Filter: unread threads only.
+list-filter-unread = Të palexuara
+list-filter-needs-reply = Pa përgjigje
+list-compose = Shkruaj
+list-new-message = Mesazh i ri
+
+## Empty mailboxes
+
+# { $mailbox } is the mailbox's name, such as Inbox.
+list-empty-search-title = Asnjë rezultat
+# { $query } is what was searched for.
+list-empty-search-line = Asgjë nuk përputhet me “{ $query }”.
+list-search-for = Rezultatet për “{ $query }”
+list-search-count =
+    { $n ->
+        [one] { $count } rezultat
+       *[other] { $count } rezultate
+    }
+list-search-about =
+    { $n ->
+        [one] Rreth { $count } rezultat
+       *[other] Rreth { $count } rezultate
+    }
+list-empty-unlisted-title = Jo gjithçka është këtu ende
+list-empty-unlisted-line = Pjesa tjetër nuk u kontrollua dot. Ringarkoni për të provuar përsëri.
+# { $mailbox } is the mailbox's name, such as Snoozed.
+list-empty-title = Asgjë te { $mailbox }
+list-empty-snoozed-line = Shtypni H mbi një bisedë për ta lënë mënjanë deri më vonë.
+list-empty-scheduled-line = Mesazhet që i dërgoni më vonë presin këtu deri sa të nisen.
+list-empty-reminders-line = Shtypni H dhe zgjidhni “Më kujto nëse s’ka përgjigje” që të njoftoheni kur nuk përgjigjet askush.
+list-empty-line = Bisedat do të shfaqen këtu.
+
+## Beside the list, before a conversation is opened
+
+# Under the mailbox's name. { $count } is { $n } written with its thousands separator.
+list-idle-unread =
+    { $n ->
+        [0] Asgjë e palexuar.
+        [one] { $count } bisedë e palexuar.
+       *[other] { $count } biseda të palexuara.
+    }
+# Beside the J and K keys: they move through the list.
+list-idle-move = Lëviz
+# Beside the Return key: it opens the conversation.
+list-idle-open = Hap
+
+## Inbox Zero
+
+list-inbox-zero = Inbox Zero.
+# "Press ⌘Z to undo": the words before and after the key.
+list-undo-press = Shtypni
+list-undo-after = për ta zhbërë
+# The Undo key, when no other key is set for it.
+list-undo-key = { -mod }Z
+
+## The mailbox a search result is in
+
+list-mailbox-scheduled = Të planifikuara
+list-mailbox-trash = Koshi
+list-mailbox-spam = Spam
+list-mailbox-inbox = Kutia hyrëse
+list-mailbox-drafts = Skicat
+list-mailbox-sent = Të dërguarat
+list-mailbox-done = Kryer
+
+## The list's sections
+
+list-section-starred = TË PREFERUARAT
+list-section-rest = GJITHÇKA TJETËR
+
+## Dragging threads
+
+list-drag-other-account = Ato biseda i përkasin një llogarie tjetër.
+list-drag-already-in-inbox = Është tashmë në kutinë hyrëse.

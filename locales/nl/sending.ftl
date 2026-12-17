@@ -1,0 +1,60 @@
+# Sending a message: the undo pill, notices while offline and when it fails, and what the
+# composer says when it can't be sent yet.
+
+# The undo pill while a sent message can still be taken back.
+sending-sending = Versturen…
+sending-sent = Bericht verstuurd.
+# { $subject } is the message's subject, shortened.
+sending-sent-waiting = “{ $subject }” verstuurd, dat stond te wachten.
+
+# Send, while the From address is changing and the files are still being moved.
+sending-moving-attachments = De bijlagen worden nog naar het gekozen account verplaatst. Probeer het zo opnieuw.
+sending-empty = Schrijf eerst een onderwerp of een bericht.
+sending-too-large = Bijlagen mogen samen 25 MB zijn.
+sending-sample-mode = Voorbeeldmodus: het bericht is nergens heen gestuurd.
+sending-not-connected = Dat account is niet verbonden. Probeer het zo opnieuw.
+# { $error } is the server's or the system's own explanation, in English.
+sending-not-sent-error = Niet verstuurd: { $error }
+
+# Offline
+sending-offline-queued = Je bent offline. Het bericht wordt verstuurd zodra de verbinding terug is.
+sending-offline-not-kept = Je bent offline en het bericht kan niet op deze { -device } worden bewaard. Stop Nimbra niet voordat het verstuurd is.
+sending-busy-queued = De mailserver is even druk. Het bericht wordt zo verstuurd.
+sending-when-account-opens = “{ $subject }” wordt verstuurd zodra je het account weer opent.
+
+# Back online after waiting. { $unsure } is "yes" when the message may already have gone
+# out; { $saved } is "yes" when it was saved to Drafts.
+sending-back-online = Weer online.
+sending-back-online-kept =
+    Weer online. “{ $subject }” { $unsure ->
+        [yes] is misschien al verstuurd: kijk in Verstuurd
+       *[no] kon niet worden verstuurd
+    }. { $saved ->
+        [yes] Het staat in Concepten.
+       *[no] Het wordt bewaard op deze { -device }.
+    }
+sending-back-online-sent =
+    { $n ->
+        [one] Weer online. { $n } wachtend bericht is verstuurd.
+       *[other] Weer online. { $n } wachtende berichten zijn verstuurd.
+    }
+# Changes (archive, read, labels…) the server refused, set aside after a few tries.
+sending-set-aside =
+    { $n ->
+        [one] Weer online. Eén wijziging kon niet op de server worden doorgevoerd.
+       *[other] Weer online. { $n } wijzigingen konden niet op de server worden doorgevoerd.
+    }
+
+# A message that could not be sent.
+sending-maybe-sent = “{ $subject }” is misschien al verstuurd: kijk in Verstuurd voordat je het opnieuw verstuurt.
+sending-not-sent = “{ $subject }” is niet verstuurd.
+# { $why } is one of the sentences above; these say where the message is now.
+sending-why-in-drafts = { $why } Het staat in Concepten.
+sending-why-kept = { $why } Het wordt bewaard op deze { -device }.
+sending-why-lost = { $why } Het kon nergens worden bewaard, dus stoppen betekent dat het verloren gaat.
+
+# A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
+sending-a-message = Een bericht
+sending-quoted-subject = “{ $subject }”
+sending-quit-writing = { $what } werd geschreven toen Nimbra stopte.
+sending-quit-unscheduled = { $what } was nog niet gepland toen Nimbra stopte.

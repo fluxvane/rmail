@@ -1,0 +1,126 @@
+# The message list: its header, rows, selection and empty states.
+
+## Threads picked: the toolbar that takes the list header's place
+
+# Every thread of the list is picked; { $n } is how many.
+list-all-selected = Tutte le { $n } selezionate
+# Some threads are picked; { $n } is how many.
+list-selected = { $n } selezionate
+list-select-all = Seleziona tutto
+list-clear-selection = Deseleziona
+# Select all stops at a limit. { $count } is that number, written with its thousands separator.
+list-selected-first =
+    { $n ->
+        [one] Selezionata la prima { $count } conversazione.
+       *[other] Selezionate le prime { $count } conversazioni.
+    }
+# The heading beside the list when several threads are picked.
+list-bulk-selected =
+    { $n ->
+        [one] { $n } conversazione selezionata
+       *[other] { $n } conversazioni selezionate
+    }
+
+## Actions on picked threads, and on a row's hover buttons
+
+list-mark-done = Segna come fatto
+list-move-to-inbox = Sposta in Posta in arrivo
+list-read-or-unread = Letto o da leggere
+list-star = Speciale
+list-label = Etichetta
+list-move-to = Sposta in
+list-snooze = Posticipa
+list-spam = Spam
+list-trash = Cestino
+list-select = Seleziona
+list-deselect = Deseleziona
+list-saving-to-drafts = Salvataggio in Bozze
+list-scheduled-to-send = Invio programmato
+list-remind-if-no-reply = Ricordamelo se nessuno risponde in 3 giorni
+
+## Pull to refresh
+
+list-pull-to-refresh = Trascina per aggiornare
+list-release-to-refresh = Rilascia per aggiornare
+list-checking-for-mail = Controllo della posta…
+# Shown when a refresh has finished.
+list-pull-done = Fatto
+
+## The list's header
+
+# Filter: every thread.
+list-filter-all = Tutti
+# Filter: unread threads only.
+list-filter-unread = Da leggere
+list-filter-needs-reply = Da rispondere
+list-compose = Scrivi
+list-new-message = Nuovo messaggio
+
+## Empty mailboxes
+
+# { $mailbox } is the mailbox's name, such as Inbox.
+list-empty-search-title = Nessun risultato
+# { $query } is what was searched for.
+list-empty-search-line = Nessun risultato per «{ $query }».
+list-search-for = Risultati per “{ $query }”
+list-search-count =
+    { $n ->
+        [one] { $count } risultato
+       *[other] { $count } risultati
+    }
+list-search-about =
+    { $n ->
+        [one] Circa { $count } risultato
+       *[other] Circa { $count } risultati
+    }
+list-empty-unlisted-title = Non è ancora tutto qui
+list-empty-unlisted-line = Non è stato possibile controllare il resto. Ricarica per riprovare.
+# { $mailbox } is the mailbox's name, such as Snoozed.
+list-empty-title = Niente in { $mailbox }
+list-empty-snoozed-line = Premi H su una conversazione per metterla da parte fino a più tardi.
+list-empty-scheduled-line = I messaggi che invii più tardi aspettano qui finché non partono.
+list-empty-reminders-line = Premi H e scegli «Ricordamelo se nessuno risponde» per sapere quando nessuno risponde.
+list-empty-line = Le conversazioni appariranno qui.
+
+## Beside the list, before a conversation is opened
+
+# Under the mailbox's name. { $count } is { $n } written with its thousands separator.
+list-idle-unread =
+    { $n ->
+        [0] Niente da leggere.
+        [one] { $count } conversazione da leggere.
+       *[other] { $count } conversazioni da leggere.
+    }
+# Beside the J and K keys: they move through the list.
+list-idle-move = Scorri
+# Beside the Return key: it opens the conversation.
+list-idle-open = Apri
+
+## Inbox Zero
+
+list-inbox-zero = Inbox zero.
+# "Press ⌘Z to undo": the words before and after the key.
+list-undo-press = Premi
+list-undo-after = per annullare
+# The Undo key, when no other key is set for it.
+list-undo-key = { -mod }Z
+
+## The mailbox a search result is in
+
+list-mailbox-scheduled = Programmati
+list-mailbox-trash = Cestino
+list-mailbox-spam = Spam
+list-mailbox-inbox = Posta in arrivo
+list-mailbox-drafts = Bozze
+list-mailbox-sent = Inviati
+list-mailbox-done = Fatti
+
+## The list's sections
+
+list-section-starred = SPECIALI
+list-section-rest = TUTTO IL RESTO
+
+## Dragging threads
+
+list-drag-other-account = Quelle conversazioni appartengono a un altro account.
+list-drag-already-in-inbox = Già in Posta in arrivo.

@@ -1,0 +1,133 @@
+# The composer: writing a new message, a reply or a draft.
+
+# The composer's window title, and the pill before its buttons.
+compose-new-message = Mesaj nou
+compose-reply = Răspuns
+compose-pill-draft = Ciornă
+
+# Fields
+compose-from = De la
+compose-from-tip = Trimite de la altă adresă
+compose-to = Către
+compose-cc = Cc
+compose-bcc = Bcc
+compose-subject = Subiect
+compose-body-placeholder = Scrieți mesajul…
+# The button that shows the Cc and Bcc fields.
+compose-cc-bcc = Cc Bcc
+compose-add-cc-bcc = Adaugă Cc și Bcc
+compose-hide-cc-bcc = Ascunde Cc și Bcc
+compose-moving-attachments = Se mută atașamentele…
+
+# The formatting toolbar (tooltips).
+compose-format-bold = Aldin
+compose-format-italic = Cursiv
+compose-format-underline = Subliniat
+compose-format-link = Link
+compose-format-bullets = Listă cu marcatori
+compose-format-numbers = Listă numerotată
+compose-format-quote = Citat
+compose-format-clear = Elimină formatarea
+
+# The card's buttons (tooltips).
+# A reply under its conversation: out from under it, or back under it.
+compose-pop-out = Desprinde
+compose-dock = Sub conversație
+compose-open-window = Deschide în fereastră proprie
+compose-close = Închide
+compose-back-into-window = Înapoi în fereastră
+
+# Attachments
+compose-attach = Atașează
+compose-attach-files = Atașează fișiere
+compose-preview-file = Previzualizează
+compose-remove-file = Elimină
+compose-files-fold = Afișează un singur rând
+compose-files-unfold = Afișează toate atașamentele
+compose-no-folders = Dosarele nu pot fi atașate. Arhivați-le mai întâi ca ZIP.
+compose-too-large = Atașamentele pot avea în total 25 MB.
+compose-paste-picture-failed = Imaginea nu a putut fi lipită.
+compose-paste-file-failed = Un fișier copiat nu a putut fi citit.
+
+# The bottom row: what is happening, and its buttons.
+compose-status-sending = Se trimite…
+compose-status-saving = Se salvează…
+compose-status-saved = Salvat în Ciorne
+compose-status-sample = Mod demonstrativ: nu se trimite nimic.
+compose-status-drop = Plasați fișierele aici pentru a le atașa.
+compose-discard-draft = Renunță la ciornă
+compose-send-later = Trimite mai târziu
+compose-send-later-tip = Trimis de pe acest { -device } cât timp Nimbra rulează
+compose-send = Trimite
+
+# Asked when a composer with something written is closed.
+compose-save-title = Salvați această ciornă?
+compose-save-detail = Păstrați-o în Ciorne pentru mai târziu sau renunțați la ce ați scris.
+compose-discard = Renunță
+compose-cancel = Anulează
+compose-save-draft = Salvează ciorna
+
+# Notices and errors
+compose-draft-discarded = Ciornă eliminată
+compose-desk-busy = Terminați mai întâi mesajul din acea fereastră, apoi readuceți-l pe acesta.
+compose-not-connected = Contul nu este încă conectat. Încercați din nou peste câteva momente.
+compose-sample-mode-drafts = Mod demonstrativ: ciornele nu sunt salvate.
+# { $error } is the server's or the system's own explanation, in English.
+compose-not-saved = Ciorna nu a fost salvată: { $error }
+compose-not-deleted = Ciorna nu a fost ștearsă: { $error }
+compose-from-not-changed = Câmpul De la nu a fost schimbat: atașamentele nu au putut fi citite ({ $error }).
+# { $subject } is the message's subject, shortened; { $error } what went wrong with it.
+compose-needs-attention = „{ $subject }” necesită atenție: { $error }
+compose-still-saving = Ciorna încă se salvează. Încercați din nou peste câteva momente.
+compose-draft-deleted-elsewhere = Ciorna a fost ștearsă de pe alt dispozitiv. Continuați să scrieți pentru a o salva ca ciornă nouă.
+compose-draft-gone-on-send = Netrimis: ciorna a fost trimisă sau ștearsă de pe alt dispozitiv. Trimiteți din nou pentru a o trimite ca mesaj nou.
+compose-sent-elsewhere = Mesajul a fost deja trimis de pe alt dispozitiv. Continuați să scrieți pentru a salva modificările ca ciornă nouă.
+
+# The editor (a web page inside the composer).
+compose-editor-source-placeholder = Lipiți sau scrieți codul HTML al semnăturii
+compose-editor-signature-tip = Alegeți o semnătură
+compose-editor-signature-add = Adaugă semnătura
+compose-editor-signature-edited = Editată
+compose-editor-quote-tip = Afișează mesajul citat
+compose-editor-link-placeholder = Lipiți sau scrieți un link, apoi apăsați Enter
+compose-smime-sign = Semnează cu certificatul dvs.
+compose-smime-signed = Semnat cu certificatul dvs.
+compose-smime-encrypt = Criptează
+compose-smime-encrypted = Criptat pentru destinatari
+compose-smime-no-certificate = Acest mesaj trebuie semnat sau criptat, dar contul nu are niciun certificat pe acest { -device }. Dezactivați ambele opțiuni sau importați certificatul în Setări.
+compose-smime-missing =
+    { $count ->
+        [one] Nu se poate cripta pentru { $addresses }: încă nu există un certificat pentru această adresă. Un mesaj semnat de la ea aduce unul.
+        [few] Nu se poate cripta pentru { $addresses }: încă nu există certificate pentru aceste adrese. Un mesaj semnat de la fiecare aduce unul.
+       *[other] Nu se poate cripta pentru { $addresses }: încă nu există certificate pentru aceste adrese. Un mesaj semnat de la fiecare aduce unul.
+    }
+compose-format-undo = Anulează
+compose-format-redo = Refă
+compose-format-font = Font
+compose-format-size = Dimensiune
+compose-format-strikethrough = Tăiat
+compose-format-color = Culoarea textului
+compose-format-align = Aliniere
+compose-format-outdent = Micșorează indentarea
+compose-format-indent = Mărește indentarea
+compose-font-sans = Sans Serif
+compose-font-serif = Serif
+compose-font-fixed = Lățime fixă
+compose-font-wide = Lat
+compose-font-narrow = Îngust
+compose-size-small = Mic
+compose-size-normal = Normal
+compose-size-large = Mare
+compose-size-huge = Uriaș
+compose-color-background = Culoarea fundalului
+compose-color-text = Culoarea textului
+compose-color-default = Culoare implicită
+compose-align-left = Aliniază la stânga
+compose-align-center = Centrat
+compose-align-right = Aliniază la dreapta
+compose-editor-link-go = Mergi la link:
+compose-editor-link-change = Modifică
+compose-editor-link-remove = Elimină
+compose-forgot-attachment = Ai scris „{ $word }”, dar nu este nimic atașat. Voiai să atașezi fișiere?
+compose-send-anyway = Trimite oricum
+compose-attachment-words = atașat, atașată, atașez, atașament, atașamentul, în atașament

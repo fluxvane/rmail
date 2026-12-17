@@ -1,0 +1,60 @@
+# Sending a message: the undo pill, notices while offline and when it fails, and what the
+# composer says when it can't be sent yet.
+
+# The undo pill while a sent message can still be taken back.
+sending-sending = Gönderiliyor…
+sending-sent = İleti gönderildi.
+# { $subject } is the message's subject, shortened.
+sending-sent-waiting = Bekleyen “{ $subject }” gönderildi.
+
+# Send, while the From address is changing and the files are still being moved.
+sending-moving-attachments = Ekler hâlâ seçtiğiniz hesaba taşınıyor. Birazdan yeniden deneyin.
+sending-empty = Önce bir konu veya ileti yazın.
+sending-too-large = Eklerin toplamı en fazla 25 MB olabilir.
+sending-sample-mode = Örnek mod: ileti hiçbir yere gönderilmedi.
+sending-not-connected = Bu hesap bağlı değil. Birazdan yeniden deneyin.
+# { $error } is the server's or the system's own explanation, in English.
+sending-not-sent-error = Gönderilmedi: { $error }
+
+# Offline
+sending-offline-queued = Çevrimdışısınız. İleti, bağlantı geri geldiğinde gönderilecek.
+sending-offline-not-kept = Çevrimdışısınız ve ileti bu { -device } üzerinde tutulamıyor. Gönderilene kadar uygulamadan çıkmayın.
+sending-busy-queued = Posta sunucusu meşgul. İleti biraz sonra gönderilecek.
+sending-when-account-opens = “{ $subject }”, hesabını bir sonraki açışınızda gönderilecek.
+
+# Back online after waiting. { $unsure } is "yes" when the message may already have gone
+# out; { $saved } is "yes" when it was saved to Drafts.
+sending-back-online = Yeniden çevrimiçi.
+sending-back-online-kept =
+    Yeniden çevrimiçi. “{ $subject }” { $unsure ->
+        [yes] gönderilmiş olabilir: Gönderilenler’e bakın
+       *[no] gönderilemedi
+    }. { $saved ->
+        [yes] Taslaklarda duruyor.
+       *[no] Bu { -device } üzerinde tutuluyor.
+    }
+sending-back-online-sent =
+    { $n ->
+        [one] Yeniden çevrimiçi. Bekleyen { $n } ileti gönderildi.
+       *[other] Yeniden çevrimiçi. Bekleyen { $n } ileti gönderildi.
+    }
+# Changes (archive, read, labels…) the server refused, set aside after a few tries.
+sending-set-aside =
+    { $n ->
+        [one] Yeniden çevrimiçi. Bir değişiklik sunucuda yapılamadı.
+       *[other] Yeniden çevrimiçi. { $n } değişiklik sunucuda yapılamadı.
+    }
+
+# A message that could not be sent.
+sending-maybe-sent = “{ $subject }” gönderilmiş olabilir: yeniden göndermeden önce Gönderilenler’e bakın.
+sending-not-sent = “{ $subject }” gönderilmedi.
+# { $why } is one of the sentences above; these say where the message is now.
+sending-why-in-drafts = { $why } Taslaklarda duruyor.
+sending-why-kept = { $why } Bu { -device } üzerinde tutuluyor.
+sending-why-lost = { $why } Hiçbir yere kaydedilemedi; uygulamadan çıkarsanız kaybolur.
+
+# A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
+sending-a-message = Bir ileti
+sending-quoted-subject = “{ $subject }”
+sending-quit-writing = { $what }, Nimbra kapandığında yazılıyordu.
+sending-quit-unscheduled = { $what }, Nimbra kapanmadan önce planlanmadı.

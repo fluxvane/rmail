@@ -1,0 +1,94 @@
+# The sidebar: its top bar, mailboxes, labels and the footer.
+
+## The top bar's buttons (tooltips)
+
+sidebar-toggle = Zobrazit nebo skrýt postranní panel
+sidebar-back = Zpět
+sidebar-forward = Vpřed
+sidebar-check-mail = Zkontrolovat poštu
+
+## Offline
+
+sidebar-offline = Offline
+# The Offline pill when changes or mail wait to go out; $n is how many.
+sidebar-offline-waiting = Offline · čekající změny: { $n }
+sidebar-offline-detail = Změny se uchovají a odešlou, až bude připojení zpět
+
+## Search field
+
+sidebar-search = Hledat v poště
+sidebar-clear-search = Vymazat hledání
+
+## Section titles, drawn in capitals
+
+sidebar-section-split = ROZDĚLENÁ POŠTA
+sidebar-section-accounts = ÚČTY
+sidebar-section-mailbox = SCHRÁNKA
+sidebar-section-labels = ŠTÍTKY
+# The labels section of an IMAP account, whose labels are folders.
+sidebar-section-folders = SLOŽKY
+sidebar-section-shared = SDÍLENÉ
+
+## Rows
+
+sidebar-all-inboxes = Všechny doručené
+# A row standing for a section's hidden mailboxes; $n is how many.
+sidebar-hidden = Skryté: { $n }
+sidebar-hide-again = Znovu je skrýt
+sidebar-new-label = Nový štítek
+sidebar-new-folder = Nová složka
+# Tooltips on a label's arrow, which folds the labels nested in it away or back.
+sidebar-show-labels-inside = Zobrazit vnořené štítky
+sidebar-show-folders-inside = Zobrazit vnořené složky
+sidebar-hide-labels-inside = Skrýt vnořené štítky
+sidebar-hide-folders-inside = Skrýt vnořené složky
+
+## The sample mailbox's Split Inbox and labels
+
+sidebar-demo-team = Tým
+sidebar-demo-calendar = Kalendář
+sidebar-demo-newsletters = Newslettery
+sidebar-demo-other = Ostatní
+sidebar-demo-product = Produkt
+sidebar-demo-design = Design
+sidebar-demo-finance = Finance
+sidebar-demo-travel = Cestování
+# The Settings row's second line in the sample mailbox.
+sidebar-demo-accounts = Práce · 3 účty
+
+## Updates, above Settings
+
+# The update card's button.
+sidebar-update-restart = Restartovat
+sidebar-update-install = Aktualizovat
+# $version is the new version's number, such as 1.4.0.
+sidebar-update-ready = Nimbra { $version } je připravená
+sidebar-update-available = Je k dispozici Nimbra { $version }
+sidebar-update-restart-detail = Restartuj Nimbru a aktualizuj
+sidebar-update-install-detail = Nainstalovat aktualizaci
+# $version is the version just installed.
+sidebar-just-updated = Nimbra byla právě aktualizována na { $version }
+sidebar-read-changelog = Přečíst seznam změn
+sidebar-open-release-notes = Otevřít poznámky k verzi
+sidebar-dismiss = Zavřít
+
+## The Settings row at the bottom
+
+sidebar-settings = Nastavení
+# Under every account's mailboxes: how many accounts there are.
+sidebar-accounts =
+    { $n ->
+        [one] { $n } účet
+        [few] { $n } účty
+        [many] { $n } účtu
+       *[other] { $n } účtů
+    }
+
+## Above Settings while mail is downloaded in the background, for the device: one click
+## opens the account's page in Settings › Accounts (Privacy & Security for several).
+
+sidebar-downloading = Stahování pošty
+# { $percent } is a whole number, 0 to 100.
+sidebar-downloading-percent = { $percent } %
+sidebar-downloading-tip = Pošta se ukládá do tohoto počítače, aby šla otevřít a prohledat bez serveru
+sidebar-downloaded = Pošta stažena

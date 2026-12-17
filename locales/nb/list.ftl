@@ -1,0 +1,126 @@
+# The message list: its header, rows, selection and empty states.
+
+## Threads picked: the toolbar that takes the list header's place
+
+# Every thread of the list is picked; { $n } is how many.
+list-all-selected = Alle { $n } er valgt
+# Some threads are picked; { $n } is how many.
+list-selected = { $n } valgt
+list-select-all = Marker alle
+list-clear-selection = Fjern markering
+# Select all stops at a limit. { $count } is that number, written with its thousands separator.
+list-selected-first =
+    { $n ->
+        [one] Markerte den første { $count } samtalen.
+       *[other] Markerte de første { $count } samtalene.
+    }
+# The heading beside the list when several threads are picked.
+list-bulk-selected =
+    { $n ->
+        [one] { $n } samtale valgt
+       *[other] { $n } samtaler valgt
+    }
+
+## Actions on picked threads, and on a row's hover buttons
+
+list-mark-done = Marker som ferdig
+list-move-to-inbox = Flytt til innboksen
+list-read-or-unread = Lest eller ulest
+list-star = Stjernemerk
+list-label = Etikett
+list-move-to = Flytt til
+list-snooze = Slumre
+list-spam = Søppelpost
+list-trash = Papirkurv
+list-select = Velg
+list-deselect = Fjern valg
+list-saving-to-drafts = Lagrer i Utkast
+list-scheduled-to-send = Planlagt sending
+list-remind-if-no-reply = Påminn meg hvis ingen svar på 3 dager
+
+## Pull to refresh
+
+list-pull-to-refresh = Dra for å oppdatere
+list-release-to-refresh = Slipp for å oppdatere
+list-checking-for-mail = Ser etter e-post…
+# Shown when a refresh has finished.
+list-pull-done = Ferdig
+
+## The list's header
+
+# Filter: every thread.
+list-filter-all = Alle
+# Filter: unread threads only.
+list-filter-unread = Uleste
+list-filter-needs-reply = Trenger svar
+list-compose = Skriv
+list-new-message = Ny melding
+
+## Empty mailboxes
+
+# { $mailbox } is the mailbox's name, such as Inbox.
+list-empty-search-title = Ingen resultater
+# { $query } is what was searched for.
+list-empty-search-line = Ingenting samsvarer med «{ $query }».
+list-search-for = Resultater for «{ $query }»
+list-search-count =
+    { $n ->
+        [one] { $count } resultat
+       *[other] { $count } resultater
+    }
+list-search-about =
+    { $n ->
+        [one] Omtrent { $count } resultat
+       *[other] Omtrent { $count } resultater
+    }
+list-empty-unlisted-title = Ikke alt er her ennå
+list-empty-unlisted-line = Resten kunne ikke sjekkes. Last inn på nytt for å prøve igjen.
+# { $mailbox } is the mailbox's name, such as Snoozed.
+list-empty-title = Ingenting i { $mailbox }
+list-empty-snoozed-line = Trykk H på en tråd for å legge den bort til senere.
+list-empty-scheduled-line = Meldinger du sender senere, venter her til de går.
+list-empty-reminders-line = Trykk H og velg «Påminn meg hvis ingen svar» for å få beskjed når ingen svarer.
+list-empty-line = Tråder vises her.
+
+## Beside the list, before a conversation is opened
+
+# Under the mailbox's name. { $count } is { $n } written with its thousands separator.
+list-idle-unread =
+    { $n ->
+        [0] Ingenting ulest.
+        [one] { $count } ulest samtale.
+       *[other] { $count } uleste samtaler.
+    }
+# Beside the J and K keys: they move through the list.
+list-idle-move = Naviger
+# Beside the Return key: it opens the conversation.
+list-idle-open = Åpne
+
+## Inbox Zero
+
+list-inbox-zero = Tom innboks.
+# "Press ⌘Z to undo": the words before and after the key.
+list-undo-press = Trykk
+list-undo-after = for å angre
+# The Undo key, when no other key is set for it.
+list-undo-key = { -mod }Z
+
+## The mailbox a search result is in
+
+list-mailbox-scheduled = Planlagt
+list-mailbox-trash = Papirkurv
+list-mailbox-spam = Søppelpost
+list-mailbox-inbox = Innboks
+list-mailbox-drafts = Utkast
+list-mailbox-sent = Sendt
+list-mailbox-done = Ferdig
+
+## The list's sections
+
+list-section-starred = STJERNEMERKET
+list-section-rest = ALT ANNET
+
+## Dragging threads
+
+list-drag-other-account = De samtalene hører til en annen konto.
+list-drag-already-in-inbox = Allerede i innboksen.

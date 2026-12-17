@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Nimbra's AppStream entry: what software centers (GNOME Software, Discover, Flathub)
+     show. Installed to share/metainfo by the .deb, the tarball and the Flatpak. -->
+<component type="desktop-application">
+  <id>com.riangle.nimbra</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Nimbra</name>
+  <summary>A calm, fast email client</summary>
+  <developer id="me.nimbra">
+    <name>Nimbra</name>
+  </developer>
+  <description>
+    <p>
+      A native email client written in Rust and drawn on the GPU with GPUI. Every action
+      is one key, your mail stays on your computer, and there is nothing in it you did not
+      ask for.
+    </p>
+    <ul>
+      <li>Gmail, Microsoft and any IMAP account, in one place</li>
+      <li>Split inbox, snooze and reminders</li>
+      <li>One key for everything, and any of them can be changed</li>
+      <li>Mail kept on your computer in an encrypted store, readable offline</li>
+      <li>Light and dark, with emails darkened to match</li>
+    </ul>
+  </description>
+  <launchable type="desktop-id">com.riangle.nimbra.desktop</launchable>
+  <!-- Window screenshots on Fedora (GNOME), on the sample data (NIMBRA_DEMO=1), served by
+       the website from public/flathub. Flathub copies them at build time. -->
+  <screenshots>
+    <screenshot type="default">
+      <caption>A conversation, with the split inbox and the thread list</caption>
+      <image type="source" width="1480" height="957">https://nimbra.me/flathub/nimbra-dark.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>The same in light mode</caption>
+      <image type="source" width="1480" height="957">https://nimbra.me/flathub/nimbra-light.png</image>
+    </screenshot>
+    <screenshot>
+      <caption>Inbox zero</caption>
+      <image type="source" width="1480" height="957">https://nimbra.me/flathub/nimbra-zero.png</image>
+    </screenshot>
+  </screenshots>
+  <icon type="stock">com.riangle.nimbra</icon>
+  <url type="homepage">https://nimbra.me</url>
+  <url type="bugtracker">https://github.com/nimbra-mail/desktop/issues</url>
+  <url type="vcs-browser">https://github.com/nimbra-mail/desktop</url>
+  <categories>
+    <category>Network</category>
+    <category>Email</category>
+  </categories>
+  <keywords>
+    <keyword>mail</keyword>
+    <keyword>email</keyword>
+    <keyword>gmail</keyword>
+    <keyword>outlook</keyword>
+    <keyword>imap</keyword>
+  </keywords>
+  <provides>
+    <binary>nimbra</binary>
+    <mediatype>x-scheme-handler/mailto</mediatype>
+  </provides>
+  <supports>
+    <control>pointing</control>
+    <control>keyboard</control>
+  </supports>
+  <requires>
+    <display_length compare="ge">768</display_length>
+  </requires>
+  <content_rating type="oars-1.1"/>
+  <releases>
+    <release version="0.1.69" date="2026-12-17">
+      <url type="details">https://github.com/nimbra-mail/desktop/releases/tag/v0.1.69</url>
+    </release>
+    <release version="0.1.68" date="2026-12-16">
+      <url type="details">https://github.com/nimbra-mail/desktop/releases/tag/v0.1.68</url>
+    </release>
+    <release version="0.1.67" date="2026-12-16">
+      <url type="details">https://github.com/nimbra-mail/desktop/releases/tag/v0.1.67</url>
+    </release>
+    <release version="0.1.66" date="2026-12-15">
+      <url type="details">https://github.com/nimbra-mail/desktop/releases/tag/v0.1.66</url>
+    </release>
+    <release version="0.1.65" date="2026-12-15">
+      <url type="details">https://github.com/nimbra-mail/desktop/releases/tag/v0.1.65</url>
+    </release>
+    <release version="0.1.64" date="2026-12-15">
+      <url type="details">https://github.com/nimbra-mail/desktop/releases/tag/v0.1.64</url>
+    </release>
+    <release version="0.1.63" date="2026-12-14">
+      <url type="details">https://github.com/nimbra-mail/desktop/releases/tag/v0.1.63</url>
+    </release>
+    <release version="0.1.62" date="2026-12-13">
+      <url type="details">https://github.com/nimbra-mail/desktop/releases/tag/v0.1.62</url>
+    </release>
+    <release version="0.1.61" date="2026-12-13">
+      <url type="details">https://github.com/nimbra-mail/desktop/releases/tag/v0.1.61</url>
+    </release>
+    <release version="0.1.60" date="2026-12-13">
+      <url type="details">https://github.com/nimbra-mail/desktop/releases/tag/v0.1.60</url>
+    </release>
+    <release version="0.1.59" date="2026-12-13">
+      <url type="details">https://github.com/nimbra-mail/desktop/releases/tag/v0.1.59</url>
+    </release>
+    <release version="0.1.58" date="2026-12-13">
+      <url type="details">https://github.com/nimbra-mail/desktop/releases/tag/v0.1.58</url>
+    </release>
+    <release version="0.1.57" date="2026-12-12">
+      <url type="details">https://github.com/nimbra-mail/desktop/releases/tag/v0.1.57</url>
+    </release>
+    <release version="0.1.56" date="2026-12-12">
+      <url type="details">https://github.com/nimbra-mail/desktop/releases/tag/v0.1.56</url>
+    </release>
+    <release version="0.1.55" date="2026-12-12">
+      <url type="details">https://github.com/nimbra-mail/desktop/releases/tag/v0.1.55</url>
+    </release>
+    <release version="0.1.54" date="2026-12-11">
+      <url type="details">https://github.com/nimbra-mail/desktop/releases/tag/v0.1.54</url>
+    </release>
+    <release version="0.1.53" date="2026-12-11">
+      <url type="details">https://github.com/nimbra-mail/desktop/releases/tag/v0.1.53</url>
+    </release>
+    <release version="0.1.27" date="2026-12-04">
+      <url type="details">https://github.com/nimbra-mail/desktop/releases/tag/v0.1.27</url>
+    </release>
+  </releases>
+</component>

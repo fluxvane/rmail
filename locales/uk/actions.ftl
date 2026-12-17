@@ -1,0 +1,218 @@
+# A row's right-click menu in the message list.
+
+actions-menu-mark-read = Позначити прочитаним
+actions-menu-mark-unread = Позначити непрочитаним
+actions-menu-star = Позначити зірочкою
+actions-menu-unstar = Зняти зірочку
+actions-menu-mark-done = Позначити як готове
+actions-menu-move-to-inbox = Перемістити у «Вхідні»
+actions-menu-move-to-trash = Перемістити в кошик
+actions-menu-delete-forever = Видалити остаточно
+actions-menu-report-spam = Позначити як спам
+actions-menu-open-in-gmail = Відкрити в Gmail
+actions-menu-find-from = Листи від { $address }
+actions-menu-find-with = Усе листування з { $address }
+actions-menu-find-subject = Листи з цією темою
+
+# The pill shown while an account's mail first loads. { $service } is the provider's name ("Gmail").
+actions-menu-first-sync = Перше завантаження { $service }…
+# The same, for an account with no service name to show (IMAP, JMAP).
+actions-menu-first-sync-mail = Перше завантаження пошти…
+# Beside it: how many conversations were kept so far.
+actions-menu-first-sync-count =
+    { $n ->
+        [one] { $n } розмова
+        [few] { $n } розмови
+        [many] { $n } розмов
+       *[other] { $n } розмови
+    }
+
+# The update pill. { $version } is Nimbra's version number.
+actions-menu-version = Nimbra { $version }
+actions-menu-restart = Перезапустити
+actions-menu-update = Оновити
+actions-menu-updating = Оновлення до Nimbra { $version }…
+# How much of the update was downloaded, in megabytes. { $size } is a number like 12.4.
+actions-menu-downloaded = { $size } МБ
+actions-menu-checking = Перевірка Nimbra { $version }…
+
+# Notices and the Undo pill.
+actions-menu-dismiss = Закрити
+actions-menu-undo = Скасувати
+actions-menu-undo-key = { -mod }Z
+# In the Undo pill once a message went.
+actions-menu-sent = Надіслано
+
+# The composer's From menu.
+actions-menu-edit-addresses = Змінити адреси…
+
+# The label picker.
+actions-menu-search = Пошук
+actions-menu-no-matches = Немає збігів
+actions-menu-labels-need-account = Для міток потрібен підключений обліковий запис.
+actions-menu-one-account = Виберіть розмови з одного облікового запису.
+actions-menu-no-labels = У вас ще немає міток.
+actions-menu-create-new = Створити нову…
+
+# Move to: the system mailboxes, then labels.
+actions-menu-inbox = Вхідні
+actions-menu-spam = Спам
+actions-menu-nowhere = Поки немає куди це перемістити.
+
+actions-menu-copy = Копіювати
+actions-menu-open-link = Відкрити посилання
+actions-menu-copy-link = Копіювати посилання
+
+# The composer's signature menu.
+actions-menu-no-signature = Без підпису
+actions-menu-edit-signatures = Змінити підписи…
+actions-menu-reset-signature = Повернути збережений підпис
+# A signature saved without a name.
+actions-menu-untitled-signature = Без назви
+
+# A label's or folder's right-click menu in the sidebar.
+actions-menu-edit = Змінити…
+actions-menu-new-folder-inside = Нова вкладена папка…
+actions-menu-delete-folder = Видалити папку…
+actions-menu-new-label-inside = Нова вкладена мітка…
+actions-menu-delete-label = Видалити мітку…
+
+# A mailbox's right-click menu in the sidebar.
+actions-menu-show-in-sidebar = Показувати на бічній панелі
+actions-menu-show-mailbox = Показати { $name }
+actions-menu-show-all-hidden = Показати всі
+actions-menu-sidebar-settings = Параметри бічної панелі…
+actions-menu-hide-from-sidebar = Сховати з бічної панелі
+# Puts a sidebar section's mailboxes back in their first order. { $section } is "split" (the Split Inbox), "labels" or another.
+actions-menu-reset-order =
+    { $section ->
+        [split] Скинути порядок розділених вхідних
+        [labels] Скинути порядок міток
+       *[other] Скинути порядок скриньок
+    }
+# Deletes everything in Trash or Spam for good. { $bin } is "spam" or "trash".
+actions-menu-empty-bin =
+    { $bin ->
+        [spam] Очистити спам…
+       *[trash] Очистити кошик…
+    }
+
+# The reading pane's ⋯ menu.
+actions-menu-reader-view = Перейти в режим читача
+actions-menu-original = Перейти до оригіналу
+actions-menu-forward-attachment = Переслати як вкладення
+actions-menu-print-conversation = Друкувати розмову…
+actions-menu-print-message = Друкувати цей лист…
+actions-menu-print = Друкувати…
+actions-menu-block-sender = Заблокувати відправника
+actions-menu-unblock-sender = Розблокувати відправника
+actions-menu-remind-if-no-reply = Нагадати, якщо немає відповіді…
+
+# Emptying Spam or Trash. { $name } is the bin's name (actions-bin-spam or actions-bin-trash).
+
+actions-emptying = Очищення: { $name }…
+actions-empty-already = «{ $name }» уже порожній.
+actions-emptied =
+    { $n ->
+        [one] Остаточно видалено { $n } лист із «{ $name }».
+        [few] Остаточно видалено { $n } листи з «{ $name }».
+        [many] Остаточно видалено { $n } листів з «{ $name }».
+       *[other] Остаточно видалено { $n } листа з «{ $name }».
+    }
+# Shown with the error that stopped it.
+actions-empty-failed = «{ $name }» не очищено
+# { $email } is another account's address.
+actions-empty-other-account = Щоб очистити «{ $name }» в { $email }, відкрийте той обліковий запис і очистьте там один раз.
+
+# Trash or Spam, as the sidebar names it.
+actions-bin-spam = Спам
+actions-bin-trash = Кошик
+
+# Deleting permanently.
+actions-deleted-forever =
+    { $n ->
+        [one] Остаточно видалено { $n } розмову.
+        [few] Остаточно видалено { $n } розмови.
+        [many] Остаточно видалено { $n } розмов.
+       *[other] Остаточно видалено { $n } розмови.
+    }
+# { $email } is another account's address.
+actions-delete-other-account = Щоб остаточно видалити з { $email }, відкрийте той обліковий запис і видаліть там один раз.
+
+# The Undo pill after several picked conversations leave the list. { $n } is how many.
+actions-removed-many-discarded = Відхилено: { $n }
+actions-removed-many-trash = Переміщено в кошик: { $n }
+actions-removed-many-inbox = Переміщено у «Вхідні»: { $n }
+actions-removed-many-spam = Позначено як спам: { $n }
+actions-removed-many-restored = Відновлено: { $n }
+actions-removed-many-done = Позначено як готові: { $n }
+
+# The Undo pill after one conversation leaves the list.
+actions-removed-discarded = Чернетку відхилено
+actions-removed-trash = Переміщено в кошик
+actions-removed-inbox = Переміщено у «Вхідні»
+actions-removed-spam = Позначено як спам
+actions-removed-restored = Відновлено
+actions-removed-done = Позначено як готове
+
+# The times offered when snoozing.
+actions-snooze-later-today = Пізніше сьогодні
+actions-snooze-in-three-hours = За три години
+actions-snooze-tomorrow-morning = Завтра вранці
+actions-snooze-this-weekend = Цими вихідними
+actions-snooze-next-week = Наступного тижня
+actions-snooze-no-reply-three-days = Нагадати, якщо немає відповіді 3 дні
+actions-snooze-no-reply-week = Нагадати, якщо немає відповіді тиждень
+
+# After snoozing. { $when } is the date and time it comes back ("Fri, Nov 21, 9:41 PM").
+actions-snoozed-reminder = Поверну її { $when }, якщо ніхто не відповість
+actions-snoozed-until = Відкладено до { $when }
+# The same, as a notice: { $said } is one of the two above.
+actions-snoozed-notice = { $said }.
+
+# A snoozed conversation coming back: the notification's title.
+actions-woke-no-reply = Відповіді ще немає
+actions-woke-back = Повернулося з відкладених
+# The notice: { $title } is one of the two above, { $subject } the conversation's subject.
+actions-woke-notice = { $title }: { $subject }
+
+actions-account-offline = Цей обліковий запис зараз не підключено.
+actions-not-in-mailbox = Цієї розмови вже немає у відкритій скриньці.
+
+# Marking done what may be done already.
+actions-marked-done = Позначено як готове.
+actions-done-already =
+    { $n ->
+        [1] Ця розмова вже готова.
+       *[other] Ці розмови вже готові.
+    }
+
+# The swipe actions, as Settings › General › Swipe Actions names them.
+actions-swipe-none = Немає
+actions-swipe-done = Готово
+actions-swipe-snooze = Відкласти
+actions-swipe-trash = Кошик
+actions-swipe-read = Прочитане
+actions-swipe-star = Зірочка
+
+# The buttons behind a swiped row: the word under the icon (short), and the full name in
+# its tooltip.
+actions-swipe-button-inbox = Вхідні
+actions-swipe-button-inbox-tip = Перемістити у «Вхідні»
+actions-swipe-button-done = Готово
+actions-swipe-button-done-tip = Позначити як готове
+actions-swipe-button-snooze = Відкласти
+actions-swipe-button-snooze-tip = Відкласти
+actions-swipe-button-delete = Видалити
+actions-swipe-button-delete-tip = Видалити назавжди
+actions-swipe-button-trash = Кошик
+actions-swipe-button-trash-tip = Перемістити в кошик
+actions-swipe-button-read = Прочитане
+actions-swipe-button-read-tip = Позначити прочитаним
+actions-swipe-button-unread = Непрочитане
+actions-swipe-button-unread-tip = Позначити непрочитаним
+actions-swipe-button-star = Зірочка
+actions-swipe-button-star-tip = Позначити зірочкою
+actions-swipe-button-unstar = Без зірочки
+actions-swipe-button-unstar-tip = Зняти зірочку
+actions-menu-send-now = Надіслати зараз

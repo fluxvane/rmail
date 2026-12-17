@@ -1,0 +1,131 @@
+# The message list: its header, rows, selection and empty states.
+
+## Threads picked: the toolbar that takes the list header's place
+
+# Every thread of the list is picked; { $n } is how many.
+list-all-selected = Toate selectate: { $n }
+# Some threads are picked; { $n } is how many.
+list-selected = Selectate: { $n }
+list-select-all = Selectează tot
+list-clear-selection = Golește selecția
+# Select all stops at a limit. { $count } is that number, written with its thousands separator.
+list-selected-first =
+    { $n ->
+        [one] A fost selectată prima conversație ({ $count }).
+        [few] Au fost selectate primele { $count } conversații.
+       *[other] Au fost selectate primele { $count } de conversații.
+    }
+# The heading beside the list when several threads are picked.
+list-bulk-selected =
+    { $n ->
+        [one] { $n } conversație selectată
+        [few] { $n } conversații selectate
+       *[other] { $n } de conversații selectate
+    }
+
+## Actions on picked threads, and on a row's hover buttons
+
+list-mark-done = Marchează ca finalizat
+list-move-to-inbox = Mută în Inbox
+list-read-or-unread = Citit sau necitit
+list-star = Stea
+list-label = Etichetă
+list-move-to = Mută în
+list-snooze = Amână
+list-spam = Spam
+list-trash = Coș
+list-select = Selectează
+list-deselect = Deselectează
+list-saving-to-drafts = Se salvează în Ciorne
+list-scheduled-to-send = Programat pentru trimitere
+list-remind-if-no-reply = Amintește-mi dacă nu răspunde în 3 zile
+
+## Pull to refresh
+
+list-pull-to-refresh = Trageți pentru reîmprospătare
+list-release-to-refresh = Eliberați pentru reîmprospătare
+list-checking-for-mail = Se verifică mesajele noi…
+# Shown when a refresh has finished.
+list-pull-done = Gata
+
+## The list's header
+
+# Filter: every thread.
+list-filter-all = Toate
+# Filter: unread threads only.
+list-filter-unread = Necitite
+list-filter-needs-reply = Fără răspuns
+list-compose = Compune
+list-new-message = Mesaj nou
+
+## Empty mailboxes
+
+# { $mailbox } is the mailbox's name, such as Inbox.
+list-empty-search-title = Niciun rezultat
+# { $query } is what was searched for.
+list-empty-search-line = Nimic nu se potrivește cu „{ $query }”.
+list-search-for = Rezultate pentru „{ $query }”
+list-search-count =
+    { $n ->
+        [one] { $count } rezultat
+        [few] { $count } rezultate
+       *[other] { $count } de rezultate
+    }
+list-search-about =
+    { $n ->
+        [one] Aproximativ { $count } rezultat
+        [few] Aproximativ { $count } rezultate
+       *[other] Aproximativ { $count } de rezultate
+    }
+list-empty-unlisted-title = Încă nu e totul aici
+list-empty-unlisted-line = Restul nu a putut fi verificat. Reîncărcați pentru a încerca din nou.
+# { $mailbox } is the mailbox's name, such as Snoozed.
+list-empty-title = Nimic în { $mailbox }
+list-empty-snoozed-line = Apăsați H pe o conversație pentru a o lăsa deoparte până mai târziu.
+list-empty-scheduled-line = Mesajele pe care le trimiteți mai târziu așteaptă aici până pleacă.
+list-empty-reminders-line = Apăsați H și alegeți „Amintește-mi dacă nu răspunde” pentru a afla când nu răspunde nimeni.
+list-empty-line = Conversațiile vor apărea aici.
+
+## Beside the list, before a conversation is opened
+
+# Under the mailbox's name. { $count } is { $n } written with its thousands separator.
+list-idle-unread =
+    { $n ->
+        [0] Nimic necitit.
+        [one] { $count } conversație necitită.
+        [few] { $count } conversații necitite.
+       *[other] { $count } de conversații necitite.
+    }
+# Beside the J and K keys: they move through the list.
+list-idle-move = Navighează
+# Beside the Return key: it opens the conversation.
+list-idle-open = Deschide
+
+## Inbox Zero
+
+list-inbox-zero = Inbox zero.
+# "Press ⌘Z to undo": the words before and after the key.
+list-undo-press = Apăsați
+list-undo-after = pentru a anula
+# The Undo key, when no other key is set for it.
+list-undo-key = { -mod }Z
+
+## The mailbox a search result is in
+
+list-mailbox-scheduled = Programate
+list-mailbox-trash = Coș de gunoi
+list-mailbox-spam = Spam
+list-mailbox-inbox = Inbox
+list-mailbox-drafts = Ciorne
+list-mailbox-sent = Trimise
+list-mailbox-done = Finalizate
+
+## The list's sections
+
+list-section-starred = CU STEA
+list-section-rest = TOATE CELELALTE
+
+## Dragging threads
+
+list-drag-other-account = Acele conversații aparțin altui cont.
+list-drag-already-in-inbox = Deja în Inbox.

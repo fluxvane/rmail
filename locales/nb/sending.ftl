@@ -1,0 +1,60 @@
+# Sending a message: the undo pill, notices while offline and when it fails, and what the
+# composer says when it can't be sent yet.
+
+# The undo pill while a sent message can still be taken back.
+sending-sending = Sender…
+sending-sent = Meldingen er sendt.
+# { $subject } is the message's subject, shortened.
+sending-sent-waiting = Sendte «{ $subject }», som ventet.
+
+# Send, while the From address is changing and the files are still being moved.
+sending-moving-attachments = Vedleggene flyttes fortsatt til kontoen du valgte. Prøv igjen om et øyeblikk.
+sending-empty = Skriv et emne eller en melding først.
+sending-too-large = Vedlegg kan være på 25 MB til sammen.
+sending-sample-mode = Eksempelmodus: meldingen ble ikke sendt noe sted.
+sending-not-connected = Den kontoen er ikke tilkoblet. Prøv igjen om et øyeblikk.
+# { $error } is the server's or the system's own explanation, in English.
+sending-not-sent-error = Ikke sendt: { $error }
+
+# Offline
+sending-offline-queued = Du er frakoblet. Meldingen sendes når tilkoblingen er tilbake.
+sending-offline-not-kept = Du er frakoblet, og meldingen kan ikke lagres på denne { -device }. Ikke avslutt før den er sendt.
+sending-busy-queued = E-postserveren er opptatt. Meldingen sendes om litt.
+sending-when-account-opens = «{ $subject }» sendes neste gang du åpner kontoen.
+
+# Back online after waiting. { $unsure } is "yes" when the message may already have gone
+# out; { $saved } is "yes" when it was saved to Drafts.
+sending-back-online = Tilkoblet igjen.
+sending-back-online-kept =
+    Tilkoblet igjen. «{ $subject }» { $unsure ->
+        [yes] kan allerede være sendt: sjekk Sendt
+       *[no] kunne ikke sendes
+    }. { $saved ->
+        [yes] Den ligger i Utkast.
+       *[no] Den er lagret på denne { -device }.
+    }
+sending-back-online-sent =
+    { $n ->
+        [one] Tilkoblet igjen. { $n } ventende melding ble sendt.
+       *[other] Tilkoblet igjen. { $n } ventende meldinger ble sendt.
+    }
+# Changes (archive, read, labels…) the server refused, set aside after a few tries.
+sending-set-aside =
+    { $n ->
+        [one] Tilkoblet igjen. Én endring kunne ikke gjøres på tjeneren.
+       *[other] Tilkoblet igjen. { $n } endringer kunne ikke gjøres på tjeneren.
+    }
+
+# A message that could not be sent.
+sending-maybe-sent = «{ $subject }» kan allerede være sendt: sjekk Sendt før du sender den igjen.
+sending-not-sent = «{ $subject }» ble ikke sendt.
+# { $why } is one of the sentences above; these say where the message is now.
+sending-why-in-drafts = { $why } Den ligger i Utkast.
+sending-why-kept = { $why } Den er lagret på denne { -device }.
+sending-why-lost = { $why } Den kunne ikke lagres noe sted, så den går tapt hvis du avslutter.
+
+# A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
+sending-a-message = En melding
+sending-quoted-subject = «{ $subject }»
+sending-quit-writing = { $what } var under arbeid da Nimbra ble avsluttet.
+sending-quit-unscheduled = { $what } ble ikke planlagt før Nimbra ble avsluttet.

@@ -1,0 +1,65 @@
+# Sending a message: the undo pill, notices while offline and when it fails, and what the
+# composer says when it can't be sent yet.
+
+# The undo pill while a sent message can still be taken back.
+sending-sending = Отправка…
+sending-sent = Письмо отправлено.
+# { $subject } is the message's subject, shortened.
+sending-sent-waiting = Отправлено ожидавшее письмо «{ $subject }».
+
+# Send, while the From address is changing and the files are still being moved.
+sending-moving-attachments = Вложения ещё переносятся в выбранный аккаунт. Повторите чуть позже.
+sending-empty = Сначала напишите тему или текст письма.
+sending-too-large = Вложения могут занимать не более 25 МБ в сумме.
+sending-sample-mode = Деморежим: письмо никуда не отправлено.
+sending-not-connected = Этот аккаунт не подключён. Повторите чуть позже.
+# { $error } is the server's or the system's own explanation, in English.
+sending-not-sent-error = Не отправлено: { $error }
+
+# Offline
+sending-offline-queued = Нет подключения к сети. Письмо будет отправлено, когда связь вернётся.
+sending-offline-not-kept = Нет подключения к сети, и письмо нельзя сохранить на этом { -device }. Не закрывайте приложение, пока оно не отправится.
+sending-busy-queued = Почтовый сервер сейчас занят. Письмо будет отправлено чуть позже.
+sending-when-account-opens = Письмо «{ $subject }» будет отправлено, когда вы в следующий раз откроете его аккаунт.
+
+# Back online after waiting. { $unsure } is "yes" when the message may already have gone
+# out; { $saved } is "yes" when it was saved to Drafts.
+sending-back-online = Снова в сети.
+sending-back-online-kept =
+    Снова в сети. Письмо «{ $subject }» { $unsure ->
+        [yes] возможно, уже отправлено: проверьте «Отправленные»
+       *[no] не удалось отправить
+    }. { $saved ->
+        [yes] Оно в черновиках.
+       *[no] Оно хранится на этом { -device }.
+    }
+sending-back-online-sent =
+    { $n ->
+        [one] Снова в сети. Отправлено { $n } ожидавшее письмо.
+        [few] Снова в сети. Отправлено { $n } ожидавших письма.
+        [many] Снова в сети. Отправлено { $n } ожидавших писем.
+       *[other] Снова в сети. Отправлено { $n } ожидавшего письма.
+    }
+# Changes (archive, read, labels…) the server refused, set aside after a few tries.
+sending-set-aside =
+    { $n ->
+        [1] Снова в сети. Одно изменение не удалось внести на сервере.
+        [one] Снова в сети. { $n } изменение не удалось внести на сервере.
+        [few] Снова в сети. { $n } изменения не удалось внести на сервере.
+        [many] Снова в сети. { $n } изменений не удалось внести на сервере.
+       *[other] Снова в сети. { $n } изменения не удалось внести на сервере.
+    }
+
+# A message that could not be sent.
+sending-maybe-sent = Письмо «{ $subject }», возможно, уже отправлено: проверьте «Отправленные», прежде чем отправлять его снова.
+sending-not-sent = Письмо «{ $subject }» не отправлено.
+# { $why } is one of the sentences above; these say where the message is now.
+sending-why-in-drafts = { $why } Оно в черновиках.
+sending-why-kept = { $why } Оно хранится на этом { -device }.
+sending-why-lost = { $why } Его не удалось нигде сохранить, поэтому при выходе оно потеряется.
+
+# A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
+sending-a-message = Письмо
+sending-quoted-subject = Письмо «{ $subject }»
+sending-quit-writing = { $what } ещё писалось, когда Nimbra завершила работу.
+sending-quit-unscheduled = { $what } не было запланировано до завершения работы Nimbra.

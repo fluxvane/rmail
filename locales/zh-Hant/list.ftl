@@ -1,0 +1,121 @@
+# The message list: its header, rows, selection and empty states.
+
+## Threads picked: the toolbar that takes the list header's place
+
+# Every thread of the list is picked; { $n } is how many.
+list-all-selected = 已選取全部 { $n } 個
+# Some threads are picked; { $n } is how many.
+list-selected = 已選取 { $n } 個
+list-select-all = 全選
+list-clear-selection = 清除選取
+# Select all stops at a limit. { $count } is that number, written with its thousands separator.
+list-selected-first =
+    { $n ->
+       *[other] 已選取前 { $count } 個對話。
+    }
+# The heading beside the list when several threads are picked.
+list-bulk-selected =
+    { $n ->
+       *[other] 已選取 { $n } 個對話
+    }
+
+## Actions on picked threads, and on a row's hover buttons
+
+list-mark-done = 標示為完成
+list-move-to-inbox = 移到收件匣
+list-read-or-unread = 已讀或未讀
+list-star = 加上星號
+list-label = 標籤
+list-move-to = 移到
+list-snooze = 延後
+list-spam = 垃圾郵件
+list-trash = 垃圾桶
+list-select = 選取
+list-deselect = 取消選取
+list-saving-to-drafts = 正在儲存至草稿
+list-scheduled-to-send = 已排程寄出
+list-remind-if-no-reply = 3 天內沒有回覆時提醒我
+
+## Pull to refresh
+
+list-pull-to-refresh = 下拉以重新整理
+list-release-to-refresh = 放開以重新整理
+list-checking-for-mail = 正在收取郵件…
+# Shown when a refresh has finished.
+list-pull-done = 完成
+
+## The list's header
+
+# Filter: every thread.
+list-filter-all = 全部
+# Filter: unread threads only.
+list-filter-unread = 未讀
+list-filter-needs-reply = 待回覆
+list-compose = 撰寫
+list-new-message = 新郵件
+
+## Empty mailboxes
+
+# { $mailbox } is the mailbox's name, such as Inbox.
+list-empty-search-title = 沒有結果
+# { $query } is what was searched for.
+list-empty-search-line = 沒有符合「{ $query }」的項目。
+list-search-for = 「{ $query }」的搜尋結果
+list-search-count =
+    { $n ->
+       *[other] { $count } 個結果
+    }
+list-search-about =
+    { $n ->
+       *[other] 約 { $count } 個結果
+    }
+list-empty-unlisted-title = 尚未全部載入
+list-empty-unlisted-line = 其餘部分無法檢查。請重新載入再試一次。
+# { $mailbox } is the mailbox's name, such as Snoozed.
+list-empty-title = 「{ $mailbox }」中沒有任何項目
+list-empty-snoozed-line = 在對話上按 H，即可將它暫時收起，稍後再處理。
+list-empty-scheduled-line = 你設定稍後寄出的郵件會在這裡等待寄出。
+list-empty-reminders-line = 按 H 並選擇「沒有回覆時提醒我」，沒人回覆時就會通知你。
+list-empty-line = 對話會顯示在這裡。
+
+## Beside the list, before a conversation is opened
+
+# Under the mailbox's name. { $count } is { $n } written with its thousands separator.
+list-idle-unread =
+    { $n ->
+        [0] 沒有未讀對話。
+       *[other] { $count } 個未讀對話
+    }
+# Beside the J and K keys: they move through the list.
+list-idle-move = 移動
+# Beside the Return key: it opens the conversation.
+list-idle-open = 開啟
+
+## Inbox Zero
+
+list-inbox-zero = 收件匣清空了。
+# "Press ⌘Z to undo": the words before and after the key.
+list-undo-press = 按下
+list-undo-after = 即可還原
+# The Undo key, when no other key is set for it.
+list-undo-key = { -mod }Z
+
+## The mailbox a search result is in
+
+list-mailbox-scheduled = 已排程
+list-mailbox-trash = 垃圾桶
+list-mailbox-spam = 垃圾郵件
+list-mailbox-inbox = 收件匣
+list-mailbox-drafts = 草稿
+list-mailbox-sent = 寄件備份
+list-mailbox-done = 完成
+
+## The list's sections
+
+list-section-starred = 已加星號
+list-section-rest = 其他所有郵件
+
+## Dragging threads
+
+list-drag-other-account = 這些對話屬於另一個帳號。
+list-drag-already-in-inbox = 已在收件匣中。

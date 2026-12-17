@@ -1,0 +1,212 @@
+# A row's right-click menu in the message list.
+
+actions-menu-mark-read = Als gelesen markieren
+actions-menu-mark-unread = Als ungelesen markieren
+actions-menu-star = Mit Stern markieren
+actions-menu-unstar = Stern entfernen
+actions-menu-mark-done = Als erledigt markieren
+actions-menu-move-to-inbox = In den Posteingang
+actions-menu-move-to-trash = In den Papierkorb
+actions-menu-delete-forever = Endgültig löschen
+actions-menu-report-spam = Als Spam melden
+actions-menu-open-in-gmail = In Gmail öffnen
+actions-menu-find-from = E-Mails von { $address }
+actions-menu-find-with = Alle E-Mails mit { $address }
+actions-menu-find-subject = E-Mails mit diesem Betreff
+
+# The pill shown while an account's mail first loads. { $service } is the provider's name ("Gmail").
+actions-menu-first-sync = { $service } wird zum ersten Mal geladen …
+# The same, for an account with no service name to show (IMAP, JMAP).
+actions-menu-first-sync-mail = Deine E-Mails werden zum ersten Mal geladen …
+# Beside it: how many conversations were kept so far.
+actions-menu-first-sync-count =
+    { $n ->
+        [one] { $n } Konversation
+       *[other] { $n } Konversationen
+    }
+
+# The update pill. { $version } is Nimbra's version number.
+actions-menu-version = Nimbra { $version }
+actions-menu-restart = Neu starten
+actions-menu-update = Aktualisieren
+actions-menu-updating = Aktualisierung auf Nimbra { $version } …
+# How much of the update was downloaded, in megabytes. { $size } is a number like 12.4.
+actions-menu-downloaded = { $size } MB
+actions-menu-checking = Nimbra { $version } wird geprüft …
+
+# Notices and the Undo pill.
+actions-menu-dismiss = Schließen
+actions-menu-undo = Rückgängig
+actions-menu-undo-key = { -mod }Z
+# In the Undo pill once a message went.
+actions-menu-sent = Gesendet
+
+# The composer's From menu.
+actions-menu-edit-addresses = Adressen bearbeiten …
+
+# The label picker.
+actions-menu-search = Suchen
+actions-menu-no-matches = Keine Treffer
+actions-menu-labels-need-account = Labels brauchen ein verbundenes Konto.
+actions-menu-one-account = Wähle Konversationen aus einem Konto.
+actions-menu-no-labels = Du hast noch keine Labels.
+actions-menu-create-new = Neu erstellen …
+
+# Move to: the system mailboxes, then labels.
+actions-menu-inbox = Posteingang
+actions-menu-spam = Spam
+actions-menu-nowhere = Noch kein Ziel zum Verschieben.
+
+actions-menu-copy = Kopieren
+actions-menu-open-link = Link öffnen
+actions-menu-copy-link = Link kopieren
+
+# The composer's signature menu.
+actions-menu-no-signature = Keine Signatur
+actions-menu-edit-signatures = Signaturen bearbeiten …
+actions-menu-reset-signature = Gespeicherte Signatur wiederherstellen
+# A signature saved without a name.
+actions-menu-untitled-signature = Ohne Titel
+
+# A label's or folder's right-click menu in the sidebar.
+actions-menu-edit = Bearbeiten …
+actions-menu-new-folder-inside = Neuer Ordner darin …
+actions-menu-delete-folder = Ordner löschen …
+actions-menu-new-label-inside = Neues Label darin …
+actions-menu-delete-label = Label löschen …
+
+# A mailbox's right-click menu in the sidebar.
+actions-menu-show-in-sidebar = In der Seitenleiste zeigen
+actions-menu-show-mailbox = { $name } zeigen
+actions-menu-show-all-hidden = Alle zeigen
+actions-menu-sidebar-settings = Einstellungen der Seitenleiste …
+actions-menu-hide-from-sidebar = In der Seitenleiste ausblenden
+# Puts a sidebar section's mailboxes back in their first order. { $section } is "split" (the Split Inbox), "labels" or another.
+actions-menu-reset-order =
+    { $section ->
+        [split] Reihenfolge im geteilten Posteingang zurücksetzen
+        [labels] Reihenfolge der Labels zurücksetzen
+       *[other] Reihenfolge der Postfächer zurücksetzen
+    }
+# Deletes everything in Trash or Spam for good. { $bin } is "spam" or "trash".
+actions-menu-empty-bin =
+    { $bin ->
+        [spam] Spam leeren …
+       *[trash] Papierkorb leeren …
+    }
+
+# The reading pane's ⋯ menu.
+actions-menu-reader-view = Zur Leseansicht wechseln
+actions-menu-original = Zum Original wechseln
+actions-menu-forward-attachment = Als Anhang weiterleiten
+actions-menu-print-conversation = Konversation drucken …
+actions-menu-print-message = Diese Nachricht drucken …
+actions-menu-print = Drucken …
+actions-menu-block-sender = Absender blockieren
+actions-menu-unblock-sender = Absender nicht mehr blockieren
+actions-menu-remind-if-no-reply = Erinnern, wenn keine Antwort kommt …
+
+# Emptying Spam or Trash. { $name } is the bin's name (actions-bin-spam or actions-bin-trash).
+
+actions-emptying = { $name } wird geleert …
+actions-empty-already = { $name } war bereits leer.
+actions-emptied =
+    { $n ->
+        [one] { $n } Nachricht in { $name } endgültig gelöscht.
+       *[other] { $n } Nachrichten in { $name } endgültig gelöscht.
+    }
+# Shown with the error that stopped it.
+actions-empty-failed = { $name } wurde nicht geleert
+# { $email } is another account's address.
+actions-empty-other-account = Um { $name } in { $email } zu leeren, öffne dieses Konto und leere es dort einmal.
+
+# Trash or Spam, as the sidebar names it.
+actions-bin-spam = Spam
+actions-bin-trash = Papierkorb
+
+# Deleting permanently.
+actions-deleted-forever =
+    { $n ->
+        [one] { $n } Konversation endgültig gelöscht.
+       *[other] { $n } Konversationen endgültig gelöscht.
+    }
+# { $email } is another account's address.
+actions-delete-other-account = Um in { $email } endgültig zu löschen, öffne dieses Konto und lösche dort einmal.
+
+# The Undo pill after several picked conversations leave the list. { $n } is how many.
+actions-removed-many-discarded = { $n } verworfen
+actions-removed-many-trash = { $n } in den Papierkorb gelegt
+actions-removed-many-inbox = { $n } in den Posteingang verschoben
+actions-removed-many-spam = { $n } als Spam gemeldet
+actions-removed-many-restored = { $n } wiederhergestellt
+actions-removed-many-done = { $n } als erledigt markiert
+
+# The Undo pill after one conversation leaves the list.
+actions-removed-discarded = Entwurf verworfen
+actions-removed-trash = In den Papierkorb gelegt
+actions-removed-inbox = In den Posteingang verschoben
+actions-removed-spam = Als Spam gemeldet
+actions-removed-restored = Wiederhergestellt
+actions-removed-done = Als erledigt markiert
+
+# The times offered when snoozing.
+actions-snooze-later-today = Später heute
+actions-snooze-in-three-hours = In drei Stunden
+actions-snooze-tomorrow-morning = Morgen früh
+actions-snooze-this-weekend = Dieses Wochenende
+actions-snooze-next-week = Nächste Woche
+actions-snooze-no-reply-three-days = Erinnern, wenn in 3 Tagen keine Antwort kam
+actions-snooze-no-reply-week = Erinnern, wenn in einer Woche keine Antwort kam
+
+# After snoozing. { $when } is the date and time it comes back ("Fri, Nov 21, 9:41 PM").
+actions-snoozed-reminder = Ich hole sie am { $when } zurück, falls niemand antwortet
+actions-snoozed-until = Zurückgestellt bis { $when }
+# The same, as a notice: { $said } is one of the two above.
+actions-snoozed-notice = { $said }.
+
+# A snoozed conversation coming back: the notification's title.
+actions-woke-no-reply = Noch keine Antwort
+actions-woke-back = Wieder da
+# The notice: { $title } is one of the two above, { $subject } the conversation's subject.
+actions-woke-notice = { $title }: { $subject }
+
+actions-account-offline = Dieses Konto ist gerade nicht verbunden.
+actions-not-in-mailbox = Diese Konversation ist nicht mehr im geöffneten Postfach.
+
+# Marking done what may be done already.
+actions-marked-done = Als erledigt markiert.
+actions-done-already =
+    { $n ->
+        [one] Diese Konversation ist bereits erledigt.
+       *[other] Diese Konversationen sind bereits erledigt.
+    }
+
+# The swipe actions, as Settings › General › Swipe Actions names them.
+actions-swipe-none = Keine
+actions-swipe-done = Erledigt
+actions-swipe-snooze = Zurückstellen
+actions-swipe-trash = Papierkorb
+actions-swipe-read = Gelesen
+actions-swipe-star = Stern
+
+# The buttons behind a swiped row: the word under the icon (short), and the full name in
+# its tooltip.
+actions-swipe-button-inbox = Eingang
+actions-swipe-button-inbox-tip = In den Posteingang
+actions-swipe-button-done = Erledigt
+actions-swipe-button-done-tip = Als erledigt markieren
+actions-swipe-button-snooze = Später
+actions-swipe-button-snooze-tip = Zurückstellen
+actions-swipe-button-delete = Löschen
+actions-swipe-button-delete-tip = Endgültig löschen
+actions-swipe-button-trash = Papierkorb
+actions-swipe-button-trash-tip = In den Papierkorb
+actions-swipe-button-read = Gelesen
+actions-swipe-button-read-tip = Als gelesen markieren
+actions-swipe-button-unread = Ungelesen
+actions-swipe-button-unread-tip = Als ungelesen markieren
+actions-swipe-button-star = Stern
+actions-swipe-button-star-tip = Mit Stern markieren
+actions-swipe-button-unstar = Kein Stern
+actions-swipe-button-unstar-tip = Stern entfernen
+actions-menu-send-now = Jetzt senden

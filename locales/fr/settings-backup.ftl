@@ -1,0 +1,52 @@
+# Settings › General › Backup
+
+settings-backup = Sauvegarde
+settings-backup-title = Sauvegarder les réglages
+# Shown under the buttons until one is used.
+settings-backup-detail = Préférences, comptes, signatures, adresses, couleurs des libellés, raccourcis et actions de balayage, dans un seul fichier. Les mots de passe, les connexions et les messages n’y sont pas. Le fichier n’est pas chiffré.
+settings-backup-export = Exporter…
+settings-backup-import = Importer…
+# The button of the system's Open dialog.
+settings-backup-import-prompt = Importer
+# { $error } is the system's reason, in English.
+settings-backup-not-made = La sauvegarde n’a pas pu être créée : { $error }
+# { $name } is the file's name.
+settings-backup-saved = Enregistrée sous « { $name } ». Conservez-la en lieu sûr.
+settings-backup-not-saved = « { $name } » n’a pas pu être enregistré : { $error }
+# Why a file picked to import could not be used. { $error } is the system's reason.
+settings-backup-not-opened = Impossible de l’ouvrir : { $error }
+settings-backup-not-read = Impossible de le lire : { $error }
+# After importing. { $name } is the file's name.
+settings-backup-imported = Importé depuis « { $name } ».
+# Follows the sentence after importing. { $accounts } lists the accounts the file added,
+# signed out ("a, b and c").
+settings-backup-imported-added = Connectez-vous à { $accounts } depuis la barre latérale.
+# { $accounts } lists the addresses not on this computer ("a, b and c"); { $n } is how many.
+settings-backup-imported-missing =
+    { $n ->
+        [one] Importé depuis « { $name } ». Ajoutez { $accounts }, puis importez à nouveau pour récupérer ses signatures.
+       *[other] Importé depuis « { $name } ». Ajoutez { $accounts }, puis importez à nouveau pour récupérer leurs signatures.
+    }
+# Addresses as a sentence lists them: { $rest } is all but the last, joined by ", ".
+settings-backup-list = { $rest } et { $last }
+# What joins all but the last in that list ("a, b and c"): a comma and a space in English,
+# "、" in Japanese and Chinese. Quoted, to keep its space.
+settings-backup-list-separator = {", "}
+
+## The dialog before importing
+
+settings-backup-replace-title = Remplacer vos réglages ?
+settings-backup-replace = Remplacer
+# { $name } is the file's name.
+settings-backup-replace-detail = Vos préférences, raccourcis et actions de balayage deviennent ceux de « { $name } ».
+# { $accounts } lists the addresses ("a, b and c").
+settings-backup-replace-detail-accounts = Vos préférences, raccourcis et actions de balayage deviennent ceux de « { $name } », tout comme les signatures, adresses et couleurs des libellés de { $accounts }.
+# Follows the sentence above. { $accounts } lists the addresses; { $n } is how many.
+settings-backup-replace-missing =
+    { $n ->
+        [one] { $accounts } n’est pas sur votre { -device } : ajoutez-le, puis importez à nouveau pour récupérer ses signatures.
+       *[other] { $accounts } ne sont pas sur votre { -device } : ajoutez-les, puis importez à nouveau pour récupérer leurs signatures.
+    }
+# Follows the sentences above. { $accounts } lists the accounts the file adds to this
+# device, signed out ("a, b and c"): passwords and sign-ins are never in the file.
+settings-backup-replace-added = Il ajoute aussi { $accounts }, déconnecté : connectez-vous une fois l’import terminé.

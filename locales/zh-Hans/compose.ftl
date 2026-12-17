@@ -1,0 +1,131 @@
+# The composer: writing a new message, a reply or a draft.
+
+# The composer's window title, and the pill before its buttons.
+compose-new-message = 新邮件
+compose-reply = 回复
+compose-pill-draft = 草稿
+
+# Fields
+compose-from = 发件人
+compose-from-tip = 从其他地址发送
+compose-to = 收件人
+compose-cc = 抄送
+compose-bcc = 密送
+compose-subject = 主题
+compose-body-placeholder = 撰写你的邮件…
+# The button that shows the Cc and Bcc fields.
+compose-cc-bcc = 抄送 密送
+compose-add-cc-bcc = 添加抄送和密送
+compose-hide-cc-bcc = 隐藏抄送和密送
+compose-moving-attachments = 正在移动附件…
+
+# The formatting toolbar (tooltips).
+compose-format-bold = 粗体
+compose-format-italic = 斜体
+compose-format-underline = 下划线
+compose-format-link = 链接
+compose-format-bullets = 项目符号列表
+compose-format-numbers = 编号列表
+compose-format-quote = 引用
+compose-format-clear = 清除格式
+
+# The card's buttons (tooltips).
+# A reply under its conversation: out from under it, or back under it.
+compose-pop-out = 弹出
+compose-dock = 放回对话下方
+compose-open-window = 在单独窗口中打开
+compose-close = 关闭
+compose-back-into-window = 放回窗口
+
+# Attachments
+compose-attach = 附件
+compose-attach-files = 添加附件
+compose-preview-file = 预览
+compose-remove-file = 移除
+compose-files-fold = 显示一行
+compose-files-unfold = 显示所有附件
+compose-no-folders = 无法附加文件夹。请先将其压缩。
+compose-too-large = 附件总大小上限为 25 MB。
+compose-paste-picture-failed = 无法粘贴该图片。
+compose-paste-file-failed = 无法读取拷贝的文件。
+
+# The bottom row: what is happening, and its buttons.
+compose-status-sending = 正在发送…
+compose-status-saving = 正在存储…
+compose-status-saved = 已存储到草稿
+compose-status-sample = 示例模式：不会发送任何内容。
+compose-status-drop = 将文件拖到此处以添加附件。
+compose-discard-draft = 丢弃草稿
+compose-send-later = 稍后发送
+compose-send-later-tip = Nimbra 运行时从这台{ -device }发送
+compose-send = 发送
+
+# Asked when a composer with something written is closed.
+compose-save-title = 要存储此草稿吗？
+compose-save-detail = 将其保留在草稿中以便稍后完成，或丢弃你撰写的内容。
+compose-discard = 丢弃
+compose-cancel = 取消
+compose-save-draft = 存储草稿
+
+# Notices and errors
+compose-draft-discarded = 草稿已丢弃
+compose-desk-busy = 请先在那个窗口中完成邮件，然后再放回这封邮件。
+compose-not-connected = 该账户尚未连接。请稍后再试。
+compose-sample-mode-drafts = 示例模式：不会存储草稿。
+# { $error } is the server's or the system's own explanation, in English.
+compose-not-saved = 未存储草稿：{ $error }
+compose-not-deleted = 未删除草稿：{ $error }
+compose-from-not-changed = 未更改发件人：无法读取附件（{ $error }）。
+# { $subject } is the message's subject, shortened; { $error } what went wrong with it.
+compose-needs-attention = “{ $subject }”需要处理：{ $error }
+compose-still-saving = 该草稿仍在存储中。请稍后再试。
+compose-draft-deleted-elsewhere = 此草稿已在另一台设备上删除。继续撰写即可将其存储为新草稿。
+compose-draft-gone-on-send = 未发送：此草稿已在另一台设备上发送或删除。再次发送即可作为新邮件发送。
+compose-sent-elsewhere = 此邮件已从另一台设备发送。继续撰写即可将你的更改存储为新草稿。
+
+# The editor (a web page inside the composer).
+compose-editor-source-placeholder = 粘贴或编写签名的 HTML
+compose-editor-signature-tip = 选取签名
+compose-editor-signature-add = 添加签名
+compose-editor-signature-edited = 已编辑
+compose-editor-quote-tip = 显示引用的邮件
+compose-editor-link-placeholder = 粘贴或输入链接，然后按回车键
+compose-smime-sign = 用你的证书签名
+compose-smime-signed = 已用你的证书签名
+compose-smime-encrypt = 加密
+compose-smime-encrypted = 已为收件人加密
+compose-smime-no-certificate = 这封邮件要求签名或加密，但这个账户在这台{ -device }上没有证书。请关闭这两项，或在设置中导入证书。
+compose-smime-missing =
+    { $count ->
+       *[other] 无法为 { $addresses } 加密：还没有对应的证书。收到来自每个地址的签名邮件后，即可获得证书。
+    }
+compose-format-undo = 撤销
+compose-format-redo = 重做
+compose-format-font = 字体
+compose-format-size = 字号
+compose-format-strikethrough = 删除线
+compose-format-color = 文字颜色
+compose-format-align = 对齐
+compose-format-outdent = 减少缩进
+compose-format-indent = 增加缩进
+compose-font-sans = Sans Serif
+compose-font-serif = Serif
+compose-font-fixed = 等宽
+compose-font-wide = 加宽
+compose-font-narrow = 窄体
+compose-size-small = 小
+compose-size-normal = 正常
+compose-size-large = 大
+compose-size-huge = 特大
+compose-color-background = 背景颜色
+compose-color-text = 文字颜色
+compose-color-default = 默认颜色
+compose-align-left = 左对齐
+compose-align-center = 居中
+compose-align-right = 右对齐
+compose-editor-link-go = 前往链接：
+compose-editor-link-change = 更改
+compose-editor-link-remove = 移除
+compose-forgot-attachment = 你写了“{ $word }”，但没有附件。要添加文件吗？
+compose-send-anyway = 仍然发送
+compose-attachment-words = 附件, 附上, 见附件, 已附上

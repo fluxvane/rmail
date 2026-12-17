@@ -1,0 +1,178 @@
+[package]
+name = "rmail"
+# `src/bin/nimbra-mcp.rs` is the assistants' helper; `cargo run` runs the app.
+default-run = "rmail"
+version = "0.1.69"
+edition = "2024"
+# GPUI 0.3 follows the latest stable Rust.
+rust-version = "1.100"
+
+[dependencies]
+# The mail engine, shared with the iOS app (github.com/nimbra-mail/core), pinned to a
+# release tag. To build against a local checkout in ../core instead, run
+# `scripts/local-core.sh on` (a gitignored Cargo patch; see docs/development.md).
+nimbra-core = { git = "https://github.com/nimbra-mail/core", tag = "v0.1.90" }
+anyhow = "1.0.105"
+base64 = "0.23"
+# With month and day names in each language Nimbra speaks, for dates off macOS (`when.rs`).
+chrono = { version = "0.4.45", features = ["unstable-locales"] }
+# The tree `scraper` parses into, to cut a reply's quoted history out of an email
+# (`src/quoted.rs`).
+ego-tree = "0.11"
+futures = "0.3"
+getrandom = "0.4"
+# On Linux GPUI draws through Wayland in a Wayland session and through X11 in an X11 one
+# (NIMBRA_X11=1 holds it to X11, through XWayland; `src/session.rs`).
+gpui = { version = "0.3.0", default-features = false, features = ["font-kit", "windows-manifest", "wayland", "x11"] }
+# The platform GPUI runs on (`gpui_platform::application()` in `src/main.rs`). Shaders are
+# compiled when the app starts, so building needs no Metal toolchain.
+gpui_platform = { version = "0.3.0", default-features = false, features = ["font-kit", "runtime_shaders", "wayland", "x11"] }
+# Already built for gpui (same version and formats): pictures are laid onto white once,
+# when they arrive (`pictures::on_white`), and an email's picture is read once, off the
+# main thread (`mail_views::picture`; TIFF on macOS).
+image = { version = "0.25", default-features = false, features = ["png", "tiff", "jpeg", "gif", "webp"] }
+# Already built for gpui: an invitation's time in its zone (`src/invite.rs`), from the
+# system's time zone database (bundled on Windows).
+jiff = "0.2"
+# GPUI's log, printed with NIMBRA_LOG set (`src/logging.rs`).
+log = "0.4"
+# Translations (`src/i18n.rs`): Fluent messages from `locales/<id>/*.ftl`, the system's
+# preferred languages, and the locale ids both are named by.
+fluent-bundle = "0.16"
+sys-locale = "0.3"
+unic-langid = { version = "0.9", features = ["macros"] }
+raw-window-handle = "0.6"
+# The MCP server assistants reach Nimbra through (`src/mcp/`), on its own thread: the
+# official Rust SDK, pinned to a minor version (it moves fast), with no transport but a byte
+# stream, and the runtime it needs.
+rmcp = { version = "~3.15", default-features = false, features = ["server", "macros", "schemars", "transport-async-rw"] }
+schemars = "1.2"
+tokio = { version = "1.54", features = ["rt-multi-thread", "net", "io-util", "sync", "time", "macros"] }
+scraper = "0.29.0"
+serde = { version = "1.0.229", features = ["derive"] }
+serde_json = "1.0.157"
+sha2 = "0.11.2"
+unicode-segmentation = "1.13.3"
+# Accent-insensitive search in the menus' pickers (labels, languages).
+unicode-normalization = "0.1.26"
+# HTTPS for updates and the launch count (`src/http.rs`), on the engine's TLS settings
+# through ureq's `unversioned` transport API, which may change in a minor release: pinned
+# to one. Without ureq's own TLS; rustls at the version nimbra-core builds.
+ureq = { version = "~3.6", default-features = false, features = ["json", "gzip"] }
+rustls = { version = "0.23", default-features = false, features = ["std"] }
+url = "2.5.9"
+
+[dev-dependencies]
+# An MCP client, to test the assistants' server end to end (`src/mcp/tests.rs`).
+rmcp = { version = "~3.15", default-features = false, features = ["client", "server", "macros", "schemars", "transport-async-rw"] }
+# Reads the translations' syntax, to check every language's messages against English's.
+fluent-syntax = "0.12"
+# The same engine with its test helpers (temporary stores), for the app's own tests.
+nimbra-core = { git = "https://github.com/nimbra-mail/core", tag = "v0.1.90", features = ["test-support"] }
+# GPUI's test app and windows (`TestAppContext`), to drive the app's views in tests.
+gpui = { version = "0.3.0", default-features = false, features = ["test-support"] }
+
+[target.'cfg(target_os = "macos")'.dependencies]
+# The debug log takes stderr's place (`logging::keep_in_file`).
+libc = "0.2"
+objc = "0.2"
+# Apple Contacts (`system_contacts_macos.rs`) and the blocks handed to AppKit, WebKit and
+# Network, at the versions wry and GPUI already use.
+block2 = "0.6.2"
+objc2 = "0.6.5"
+objc2-app-kit = { version = "0.3.2", default-features = false, features = ["std", "NSWorkspace"] }
+objc2-contacts = { version = "0.3.2", default-features = false, features = ["std", "block2", "CNContact", "CNContactFetchRequest", "CNContactFormatter", "CNContactStore", "CNFetchRequest", "CNLabeledValue"] }
+objc2-foundation = { version = "0.3.2", default-features = false, features = ["std", "block2", "NSArray", "NSBundle", "NSData", "NSError", "NSNotification", "NSObject", "NSOperation", "NSString", "NSThread", "NSURL", "NSValue"] }
+# The assistants' server checks that whoever connects is Nimbra's own helper, by its code
+# signature (`mcp/peer.rs`), at the versions already built for the keychain.
+security-framework = "3.7"
+core-foundation = "0.10"
+# The email views' shared configuration (`webview/macos.rs`), at the version wry uses.
+objc2-web-kit = { version = "0.3.2", default-features = false, features = ["std", "WKWebViewConfiguration"] }
+
+# The same versions wry uses, for what it does not pass on (see `webview.rs`).
+[target.'cfg(target_os = "windows")'.dependencies]
+# `hold_main_thread_tasks` (Nimbra's patch, patches/gpui.patch), for the editor's WebView2.
+gpui_platform_windows = "0.3.0"
+webview2-com = "0.39"
+# Checks that an update is Nimbra's (src/update_windows.rs): verifying only.
+ed25519-dalek = { version = "3", default-features = false }
+windows = { version = "0.62", features = [
+  "Data_Xml_Dom",
+  "Foundation",
+  "UI_Notifications",
+  "Win32_Foundation",
+  "Win32_Graphics_Gdi",
+  "Win32_Media_Audio",
+  "Win32_Security",
+  "Win32_Security_Authorization",
+    "Win32_Storage_FileSystem",
+  "Win32_System_Com",
+  "Win32_System_Com_StructuredStorage",
+  "Win32_System_Console",
+  "Win32_System_DataExchange",
+  "Win32_System_Diagnostics_ToolHelp",
+  "Win32_System_IO",
+  "Win32_System_LibraryLoader",
+  "Win32_System_Pipes",
+  "Win32_System_Registry",
+  "Win32_System_Threading",
+  "Win32_UI_HiDpi",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_Shell",
+  "Win32_UI_WindowsAndMessaging",
+] }
+# The encrypted store's SQLCipher (in nimbra-core) takes its crypto from OpenSSL on
+# Windows, where there is no CommonCrypto. `vendored-openssl` builds OpenSSL with it (it
+# needs Perl and the MSVC tools, as on GitHub's Windows runners); without it, OPENSSL_DIR
+# says where an installed one is.
+libsqlite3-sys = { version = "0.41", optional = true }
+
+# Linux's own: GLib for WPE WebKit's thread (`src/webview/wpe/`) and GIO for the default
+# apps (`src/freedesktop.rs`, `src/system.rs`); D-Bus for notifications, the unread badge
+# and the desktop's settings; and X11's pointer (`src/x11.rs`), on the x11rb GPUI uses.
+[target.'cfg(target_os = "linux")'.dependencies]
+# The print portal (`src/print_linux/`), at the version GPUI already uses for its portals;
+# with the window's handle (`raw_handle`), exported on Wayland (`wayland`: xdg-foreign, on
+# the system libwayland GPUI uses), so the dialog is the window's.
+ashpd = { version = "0.14", default-features = false, features = [
+    "async-io", "print", "raw_handle", "wayland",
+] }
+# The printed pages' pictures, compressed in the PDF (`src/print_linux/pdf.rs`); already
+# built for the image crates.
+flate2 = "1"
+# Checks that the tarball's update is Nimbra's (src/update_linux.rs): verifying only.
+ed25519-dalek = { version = "3", default-features = false }
+gio = "0.22"
+glib = "0.22"
+libc = "0.2"
+x11rb = "0.13"
+zbus = "6"
+
+# The Windows exe's icon and version details (build.rs), compiled with the Windows SDK's
+# resource compiler. Only used when building on Windows.
+[build-dependencies]
+winresource = "0.1"
+
+[features]
+vendored-openssl = ["libsqlite3-sys/bundled-sqlcipher-vendored-openssl"]
+
+[target.'cfg(any(target_os = "macos", target_os = "windows"))'.dependencies]
+wry = "0.58"
+
+# GPUI 0.3.0 with Nimbra's patch (patches/gpui.patch says what it changes and why): the
+# crates it changes come from third_party/gpui, which is not in the repo:
+# `scripts/gpui-patch.sh sync` makes it from the published crates and the patch (run-dev.sh,
+# bundle-macos.sh and CI do this for you). Drop each once a GPUI release has its part.
+[patch.crates-io]
+gpui = { path = "third_party/gpui/gpui" }
+gpui_platform_apple = { path = "third_party/gpui/gpui_platform_apple" }
+gpui_platform_linux = { path = "third_party/gpui/gpui_platform_linux" }
+gpui_platform_macos = { path = "third_party/gpui/gpui_platform_macos" }
+gpui_platform_windows = { path = "third_party/gpui/gpui_platform_windows" }
+gpui_renderer_d3d11 = { path = "third_party/gpui/gpui_renderer_d3d11" }
+# imap-proto 0.16.7 with the NIL transfer encoding iCloud sends accepted, the PREVIEW fetch
+# attribute (RFC 8970) read and NAMESPACE (RFC 2342) parsed, from nimbra-core (its
+# vendor/imap-proto/NIMBRA.md). Keep its rev on nimbra-core's tag's commit. Drop it once the
+# imap crate uses an imap-proto that does all three.
+imap-proto = { git = "https://github.com/nimbra-mail/core", rev = "762543702d4fbcd8ed16e7fe5563bcb60ce62864" }

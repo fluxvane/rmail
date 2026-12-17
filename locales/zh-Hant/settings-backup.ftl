@@ -1,0 +1,50 @@
+# Settings › General › Backup
+
+settings-backup = 備份
+settings-backup-title = 備份設定
+# Shown under the buttons until one is used.
+settings-backup-detail = 偏好設定、帳號、簽名、地址、標籤顏色、快速鍵和滑動動作，全部存成一個檔案。不包含密碼、登入資訊和郵件。檔案未加密。
+settings-backup-export = 輸出…
+settings-backup-import = 輸入…
+# The button of the system's Open dialog.
+settings-backup-import-prompt = 輸入
+# { $error } is the system's reason, in English.
+settings-backup-not-made = 無法建立備份：{ $error }
+# { $name } is the file's name.
+settings-backup-saved = 已儲存為「{ $name }」。請將它存放在安全的地方。
+settings-backup-not-saved = 無法儲存「{ $name }」：{ $error }
+# Why a file picked to import could not be used. { $error } is the system's reason.
+settings-backup-not-opened = 無法打開：{ $error }
+settings-backup-not-read = 無法讀取：{ $error }
+# After importing. { $name } is the file's name.
+settings-backup-imported = 已從「{ $name }」輸入。
+# Follows the sentence after importing. { $accounts } lists the accounts the file added,
+# signed out ("a, b and c").
+settings-backup-imported-added = 請在側邊欄中登入 { $accounts }。
+# { $accounts } lists the addresses not on this computer ("a, b and c"); { $n } is how many.
+settings-backup-imported-missing =
+    { $n ->
+       *[other] 已從「{ $name }」輸入。請加入 { $accounts }，然後再次輸入以取回其簽名。
+    }
+# Addresses as a sentence lists them: { $rest } is all but the last, joined by ", ".
+settings-backup-list = { $rest } 和 { $last }
+# What joins all but the last in that list ("a, b and c"): a comma and a space in English,
+# "、" in Japanese and Chinese. Quoted, to keep its space.
+settings-backup-list-separator = 、
+
+## The dialog before importing
+
+settings-backup-replace-title = 要取代你的設定嗎？
+settings-backup-replace = 取代
+# { $name } is the file's name.
+settings-backup-replace-detail = 你的偏好設定、快速鍵和滑動動作會變成「{ $name }」中的設定。
+# { $accounts } lists the addresses ("a, b and c").
+settings-backup-replace-detail-accounts = 你的偏好設定、快速鍵和滑動動作會變成「{ $name }」中的設定，{ $accounts } 的簽名、地址和標籤顏色也一樣。
+# Follows the sentence above. { $accounts } lists the addresses; { $n } is how many.
+settings-backup-replace-missing =
+    { $n ->
+       *[other] { $accounts } 不在這部{ -device }上：請加入，然後再次輸入以取回其簽名。
+    }
+# Follows the sentences above. { $accounts } lists the accounts the file adds to this
+# device, signed out ("a, b and c"): passwords and sign-ins are never in the file.
+settings-backup-replace-added = 也會加入 { $accounts }（未登入）：輸入完成後請登入。

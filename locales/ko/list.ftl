@@ -1,0 +1,121 @@
+# The message list: its header, rows, selection and empty states.
+
+## Threads picked: the toolbar that takes the list header's place
+
+# Every thread of the list is picked; { $n } is how many.
+list-all-selected = { $n }개 모두 선택됨
+# Some threads are picked; { $n } is how many.
+list-selected = { $n }개 선택됨
+list-select-all = 모두 선택
+list-clear-selection = 선택 해제
+# Select all stops at a limit. { $count } is that number, written with its thousands separator.
+list-selected-first =
+    { $n ->
+       *[other] 처음 대화 { $count }개를 선택했습니다.
+    }
+# The heading beside the list when several threads are picked.
+list-bulk-selected =
+    { $n ->
+       *[other] 대화 { $n }개 선택됨
+    }
+
+## Actions on picked threads, and on a row's hover buttons
+
+list-mark-done = 완료로 표시
+list-move-to-inbox = 받은 편지함으로 이동
+list-read-or-unread = 읽음 또는 읽지 않음
+list-star = 별표
+list-label = 라벨
+list-move-to = 이동
+list-snooze = 다시 알림
+list-spam = 스팸
+list-trash = 휴지통
+list-select = 선택
+list-deselect = 선택 해제
+list-saving-to-drafts = 임시 보관함에 저장하는 중
+list-scheduled-to-send = 발송 예약됨
+list-remind-if-no-reply = 3일 안에 답장이 없으면 알림
+
+## Pull to refresh
+
+list-pull-to-refresh = 당겨서 새로 고침
+list-release-to-refresh = 놓아서 새로 고침
+list-checking-for-mail = 메일 확인 중…
+# Shown when a refresh has finished.
+list-pull-done = 완료
+
+## The list's header
+
+# Filter: every thread.
+list-filter-all = 전체
+# Filter: unread threads only.
+list-filter-unread = 읽지 않음
+list-filter-needs-reply = 답장 필요
+list-compose = 작성
+list-new-message = 새로운 메시지
+
+## Empty mailboxes
+
+# { $mailbox } is the mailbox's name, such as Inbox.
+list-empty-search-title = 결과 없음
+# { $query } is what was searched for.
+list-empty-search-line = “{ $query }”와(과) 일치하는 항목이 없습니다.
+list-search-for = “{ $query }” 검색 결과
+list-search-count =
+    { $n ->
+       *[other] 결과 { $count }개
+    }
+list-search-about =
+    { $n ->
+       *[other] 결과 약 { $count }개
+    }
+list-empty-unlisted-title = 아직 모두 표시되지 않음
+list-empty-unlisted-line = 나머지를 확인할 수 없었습니다. 다시 시도하려면 새로 고치십시오.
+# { $mailbox } is the mailbox's name, such as Snoozed.
+list-empty-title = { $mailbox }에 항목 없음
+list-empty-snoozed-line = 스레드에서 H를 누르면 나중까지 치워 둘 수 있습니다.
+list-empty-scheduled-line = 나중에 보내기로 한 메시지는 발송될 때까지 여기에서 대기합니다.
+list-empty-reminders-line = 아무도 답장하지 않을 때 알림을 받으려면 H를 누르고 ‘답장이 없으면 알림’을 선택하십시오.
+list-empty-line = 스레드가 여기에 표시됩니다.
+
+## Beside the list, before a conversation is opened
+
+# Under the mailbox's name. { $count } is { $n } written with its thousands separator.
+list-idle-unread =
+    { $n ->
+        [0] 읽지 않은 대화가 없습니다.
+       *[other] 읽지 않은 대화 { $count }개
+    }
+# Beside the J and K keys: they move through the list.
+list-idle-move = 이동
+# Beside the Return key: it opens the conversation.
+list-idle-open = 열기
+
+## Inbox Zero
+
+list-inbox-zero = 받은 편지함을 모두 비웠습니다.
+# "Press ⌘Z to undo": the words before and after the key.
+list-undo-press = 실행 취소하려면
+list-undo-after = 키를 누르십시오
+# The Undo key, when no other key is set for it.
+list-undo-key = { -mod }Z
+
+## The mailbox a search result is in
+
+list-mailbox-scheduled = 예약됨
+list-mailbox-trash = 휴지통
+list-mailbox-spam = 스팸
+list-mailbox-inbox = 받은 편지함
+list-mailbox-drafts = 임시 보관함
+list-mailbox-sent = 보낸 편지함
+list-mailbox-done = 완료
+
+## The list's sections
+
+list-section-starred = 별표 표시됨
+list-section-rest = 그 외 모두
+
+## Dragging threads
+
+list-drag-other-account = 해당 대화는 다른 계정에 속합니다.
+list-drag-already-in-inbox = 이미 받은 편지함에 있습니다.

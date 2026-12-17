@@ -1,0 +1,136 @@
+# The message list: its header, rows, selection and empty states.
+
+## Threads picked: the toolbar that takes the list header's place
+
+# Every thread of the list is picked; { $n } is how many.
+list-all-selected = Вибрано всі: { $n }
+# Some threads are picked; { $n } is how many.
+list-selected = Вибрано: { $n }
+list-select-all = Вибрати все
+list-clear-selection = Скасувати вибір
+# Select all stops at a limit. { $count } is that number, written with its thousands separator.
+list-selected-first =
+    { $n ->
+        [one] Вибрано першу { $count } розмову.
+        [few] Вибрано перші { $count } розмови.
+        [many] Вибрано перші { $count } розмов.
+       *[other] Вибрано перші { $count } розмови.
+    }
+# The heading beside the list when several threads are picked.
+list-bulk-selected =
+    { $n ->
+        [one] { $n } розмову вибрано
+        [few] { $n } розмови вибрано
+        [many] { $n } розмов вибрано
+       *[other] { $n } розмови вибрано
+    }
+
+## Actions on picked threads, and on a row's hover buttons
+
+list-mark-done = Позначити як готове
+list-move-to-inbox = Перемістити у «Вхідні»
+list-read-or-unread = Прочитане чи непрочитане
+list-star = Позначити зірочкою
+list-label = Мітка
+list-move-to = Перемістити
+list-snooze = Відкласти
+list-spam = Спам
+list-trash = Кошик
+list-select = Вибрати
+list-deselect = Скасувати вибір
+list-saving-to-drafts = Збереження в «Чернетки»
+list-scheduled-to-send = Заплановано до надсилання
+list-remind-if-no-reply = Нагадати, якщо не буде відповіді за 3 дні
+
+## Pull to refresh
+
+list-pull-to-refresh = Потягніть, щоб оновити
+list-release-to-refresh = Відпустіть, щоб оновити
+list-checking-for-mail = Перевірка пошти…
+# Shown when a refresh has finished.
+list-pull-done = Готово
+
+## The list's header
+
+# Filter: every thread.
+list-filter-all = Усі
+# Filter: unread threads only.
+list-filter-unread = Непрочитані
+list-filter-needs-reply = Чекають відповіді
+list-compose = Написати
+list-new-message = Новий лист
+
+## Empty mailboxes
+
+# { $mailbox } is the mailbox's name, such as Inbox.
+list-empty-search-title = Немає результатів
+# { $query } is what was searched for.
+list-empty-search-line = Нічого не відповідає запиту «{ $query }».
+list-search-for = Результати за запитом «{ $query }»
+list-search-count =
+    { $n ->
+        [one] { $count } результат
+        [few] { $count } результати
+        [many] { $count } результатів
+       *[other] { $count } результату
+    }
+list-search-about =
+    { $n ->
+        [one] Приблизно { $count } результат
+        [few] Приблизно { $count } результати
+        [many] Приблизно { $count } результатів
+       *[other] Приблизно { $count } результату
+    }
+list-empty-unlisted-title = Тут ще не все
+list-empty-unlisted-line = Решту не вдалося перевірити. Оновіть, щоб спробувати ще раз.
+# { $mailbox } is the mailbox's name, such as Snoozed.
+list-empty-title = У «{ $mailbox }» порожньо
+list-empty-snoozed-line = Натисніть H на ланцюжку, щоб відкласти його на потім.
+list-empty-scheduled-line = Листи, надіслані пізніше, чекають тут, доки не підуть.
+list-empty-reminders-line = Натисніть H і виберіть «Нагадати, якщо немає відповіді», щоб дізнатися, коли ніхто не відповість.
+list-empty-line = Тут з’являтимуться ланцюжки.
+
+## Beside the list, before a conversation is opened
+
+# Under the mailbox's name. { $count } is { $n } written with its thousands separator.
+list-idle-unread =
+    { $n ->
+        [0] Непрочитаних немає.
+        [one] { $count } непрочитана розмова.
+        [few] { $count } непрочитані розмови.
+        [many] { $count } непрочитаних розмов.
+       *[other] { $count } непрочитаної розмови.
+    }
+# Beside the J and K keys: they move through the list.
+list-idle-move = Навігація
+# Beside the Return key: it opens the conversation.
+list-idle-open = Відкрити
+
+## Inbox Zero
+
+list-inbox-zero = Inbox Zero.
+# "Press ⌘Z to undo": the words before and after the key.
+list-undo-press = Натисніть
+list-undo-after = для скасування
+# The Undo key, when no other key is set for it.
+list-undo-key = { -mod }Z
+
+## The mailbox a search result is in
+
+list-mailbox-scheduled = Заплановані
+list-mailbox-trash = Кошик
+list-mailbox-spam = Спам
+list-mailbox-inbox = Вхідні
+list-mailbox-drafts = Чернетки
+list-mailbox-sent = Надіслані
+list-mailbox-done = Готові
+
+## The list's sections
+
+list-section-starred = ІЗ ЗІРОЧКОЮ
+list-section-rest = РЕШТА
+
+## Dragging threads
+
+list-drag-other-account = Ці розмови належать іншому обліковому запису.
+list-drag-already-in-inbox = Уже у «Вхідних».

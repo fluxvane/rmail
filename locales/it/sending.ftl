@@ -1,0 +1,60 @@
+# Sending a message: the undo pill, notices while offline and when it fails, and what the
+# composer says when it can't be sent yet.
+
+# The undo pill while a sent message can still be taken back.
+sending-sending = Invio…
+sending-sent = Messaggio inviato.
+# { $subject } is the message's subject, shortened.
+sending-sent-waiting = «{ $subject }», che era in attesa, è stato inviato.
+
+# Send, while the From address is changing and the files are still being moved.
+sending-moving-attachments = Gli allegati si stanno ancora spostando sull’account scelto. Riprova tra un momento.
+sending-empty = Scrivi prima un oggetto o un messaggio.
+sending-too-large = Gli allegati possono essere al massimo 25 MB in totale.
+sending-sample-mode = Modalità di esempio: il messaggio non è stato inviato.
+sending-not-connected = Quell’account non è connesso. Riprova tra un momento.
+# { $error } is the server's or the system's own explanation, in English.
+sending-not-sent-error = Non inviato: { $error }
+
+# Offline
+sending-offline-queued = Sei offline. Il messaggio verrà inviato quando torna la connessione.
+sending-offline-not-kept = Sei offline e il messaggio non può essere salvato su questo { -device }. Non uscire finché non è stato inviato.
+sending-busy-queued = Il server di posta è occupato. Il messaggio verrà inviato tra un momento.
+sending-when-account-opens = «{ $subject }» verrà inviato la prossima volta che apri il suo account.
+
+# Back online after waiting. { $unsure } is "yes" when the message may already have gone
+# out; { $saved } is "yes" when it was saved to Drafts.
+sending-back-online = Di nuovo online.
+sending-back-online-kept =
+    Di nuovo online. «{ $subject }» { $unsure ->
+        [yes] potrebbe essere già partito: controlla Inviati
+       *[no] non è stato inviato
+    }. { $saved ->
+        [yes] È in Bozze.
+       *[no] È salvato su questo { -device }.
+    }
+sending-back-online-sent =
+    { $n ->
+        [one] Di nuovo online. { $n } messaggio in attesa è stato inviato.
+       *[other] Di nuovo online. { $n } messaggi in attesa sono stati inviati.
+    }
+# Changes (archive, read, labels…) the server refused, set aside after a few tries.
+sending-set-aside =
+    { $n ->
+        [one] Di nuovo online. Una modifica non è stata applicata sul server.
+       *[other] Di nuovo online. { $n } modifiche non sono state applicate sul server.
+    }
+
+# A message that could not be sent.
+sending-maybe-sent = «{ $subject }» potrebbe essere già partito: controlla Inviati prima di inviarlo di nuovo.
+sending-not-sent = «{ $subject }» non è stato inviato.
+# { $why } is one of the sentences above; these say where the message is now.
+sending-why-in-drafts = { $why } È in Bozze.
+sending-why-kept = { $why } È salvato su questo { -device }.
+sending-why-lost = { $why } Non è stato possibile salvarlo da nessuna parte, quindi uscendo andrà perso.
+
+# A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
+sending-a-message = Un messaggio
+sending-quoted-subject = «{ $subject }»
+sending-quit-writing = { $what } era in scrittura quando Nimbra si è chiuso.
+sending-quit-unscheduled = { $what } non era stato programmato quando Nimbra si è chiuso.

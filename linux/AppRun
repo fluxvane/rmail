@@ -1,0 +1,22 @@
+#!/bin/sh
+# Starts Nimbra from its AppImage. The GIO modules inside (TLS) and its data are found through
+# the variables below; the host's own values are kept as NIMBRA_HOST_<name>, and the programs
+# Nimbra opens (a link's browser, an attachment's app) get them back, not these. WPE WebKit
+# finds its helper processes beside its own library, in usr/lib.
+set -e
+here="$(dirname "$(readlink -f "$0")")"
+lib="$here/usr/lib"
+triplet=@TRIPLET@
+
+NIMBRA_APPIMAGE_ENV="GIO_MODULE_DIR XDG_DATA_DIRS"
+for name in $NIMBRA_APPIMAGE_ENV; do
+  if eval "[ -n \"\${$name+set}\" ]"; then
+    eval "export NIMBRA_HOST_$name=\"\$$name\""
+  fi
+done
+export NIMBRA_APPIMAGE_ENV NIMBRA_HOST_PWD="$PWD"
+
+export GIO_MODULE_DIR="$lib/$triplet/gio/modules"
+export XDG_DATA_DIRS="$here/usr/share:${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+
+exec "$here/usr/bin/nimbra" "$@"

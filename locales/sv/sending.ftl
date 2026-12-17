@@ -1,0 +1,60 @@
+# Sending a message: the undo pill, notices while offline and when it fails, and what the
+# composer says when it can't be sent yet.
+
+# The undo pill while a sent message can still be taken back.
+sending-sending = Skickar…
+sending-sent = Meddelandet har skickats.
+# { $subject } is the message's subject, shortened.
+sending-sent-waiting = Skickade ”{ $subject }”, som väntade.
+
+# Send, while the From address is changing and the files are still being moved.
+sending-moving-attachments = Bilagorna flyttas fortfarande till kontot du valde. Försök igen om en stund.
+sending-empty = Skriv ett ämne eller ett meddelande först.
+sending-too-large = Bilagorna får vara högst 25 MB totalt.
+sending-sample-mode = Exempelläge: meddelandet skickades ingenstans.
+sending-not-connected = Kontot är inte anslutet. Försök igen om en stund.
+# { $error } is the server's or the system's own explanation, in English.
+sending-not-sent-error = Inte skickat: { $error }
+
+# Offline
+sending-offline-queued = Du är offline. Meddelandet skickas när anslutningen är tillbaka.
+sending-offline-not-kept = Du är offline, och meddelandet kan inte sparas på din { -device }. Avsluta inte förrän det har skickats.
+sending-busy-queued = E-postservern är upptagen. Meddelandet skickas om en stund.
+sending-when-account-opens = ”{ $subject }” skickas nästa gång du öppnar dess konto.
+
+# Back online after waiting. { $unsure } is "yes" when the message may already have gone
+# out; { $saved } is "yes" when it was saved to Drafts.
+sending-back-online = Online igen.
+sending-back-online-kept =
+    Online igen. ”{ $subject }” { $unsure ->
+        [yes] kan redan ha skickats: titta i Skickat
+       *[no] kunde inte skickas
+    }. { $saved ->
+        [yes] Det ligger i Utkast.
+       *[no] Det sparas på din { -device }.
+    }
+sending-back-online-sent =
+    { $n ->
+        [one] Online igen. { $n } väntande meddelande skickades.
+       *[other] Online igen. { $n } väntande meddelanden skickades.
+    }
+# Changes (archive, read, labels…) the server refused, set aside after a few tries.
+sending-set-aside =
+    { $n ->
+        [one] Online igen. En ändring kunde inte göras på servern.
+       *[other] Online igen. { $n } ändringar kunde inte göras på servern.
+    }
+
+# A message that could not be sent.
+sending-maybe-sent = ”{ $subject }” kan redan ha skickats: titta i Skickat innan du skickar det igen.
+sending-not-sent = ”{ $subject }” skickades inte.
+# { $why } is one of the sentences above; these say where the message is now.
+sending-why-in-drafts = { $why } Det ligger i Utkast.
+sending-why-kept = { $why } Det sparas på din { -device }.
+sending-why-lost = { $why } Det kunde inte sparas någonstans, så det går förlorat om du avslutar.
+
+# A message found unfinished when Nimbra opens. { $what } is "A message" or the quoted subject.
+sending-a-message = Ett meddelande
+sending-quoted-subject = ”{ $subject }”
+sending-quit-writing = { $what } höll på att skrivas när Nimbra avslutades.
+sending-quit-unscheduled = { $what } hann inte schemaläggas innan Nimbra avslutades.

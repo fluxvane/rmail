@@ -1,0 +1,52 @@
+# Settings › General › Backup
+
+settings-backup = Cópia de segurança
+settings-backup-title = Fazer cópia das definições
+# Shown under the buttons until one is used.
+settings-backup-detail = Preferências, contas, assinaturas, endereços, cores das etiquetas, atalhos e ações de deslizar, num só ficheiro. Palavras-passe, credenciais e e-mail ficam de fora. O ficheiro não está encriptado.
+settings-backup-export = Exportar…
+settings-backup-import = Importar…
+# The button of the system's Open dialog.
+settings-backup-import-prompt = Importar
+# { $error } is the system's reason, in English.
+settings-backup-not-made = Não foi possível criar a cópia de segurança: { $error }
+# { $name } is the file's name.
+settings-backup-saved = Guardado como “{ $name }”. Mantenha-o num local seguro.
+settings-backup-not-saved = Não foi possível guardar “{ $name }”: { $error }
+# Why a file picked to import could not be used. { $error } is the system's reason.
+settings-backup-not-opened = Não foi possível abri-lo: { $error }
+settings-backup-not-read = Não foi possível lê-lo: { $error }
+# After importing. { $name } is the file's name.
+settings-backup-imported = Importado de “{ $name }”.
+# Follows the sentence after importing. { $accounts } lists the accounts the file added,
+# signed out ("a, b and c").
+settings-backup-imported-added = Inicie sessão em { $accounts } a partir da barra lateral.
+# { $accounts } lists the addresses not on this computer ("a, b and c"); { $n } is how many.
+settings-backup-imported-missing =
+    { $n ->
+        [one] Importado de “{ $name }”. Adicione { $accounts } e importe novamente para recuperar as assinaturas.
+       *[other] Importado de “{ $name }”. Adicione { $accounts } e importe novamente para recuperar as assinaturas.
+    }
+# Addresses as a sentence lists them: { $rest } is all but the last, joined by ", ".
+settings-backup-list = { $rest } e { $last }
+# What joins all but the last in that list ("a, b and c"): a comma and a space in English,
+# "、" in Japanese and Chinese. Quoted, to keep its space.
+settings-backup-list-separator = {", "}
+
+## The dialog before importing
+
+settings-backup-replace-title = Substituir as definições?
+settings-backup-replace = Substituir
+# { $name } is the file's name.
+settings-backup-replace-detail = As preferências, atalhos e ações de deslizar passam a ser os de “{ $name }”.
+# { $accounts } lists the addresses ("a, b and c").
+settings-backup-replace-detail-accounts = As preferências, atalhos e ações de deslizar passam a ser os de “{ $name }”, tal como as assinaturas, endereços e cores das etiquetas de { $accounts }.
+# Follows the sentence above. { $accounts } lists the addresses; { $n } is how many.
+settings-backup-replace-missing =
+    { $n ->
+        [one] { $accounts } não está neste { -device }: adicione a conta e importe novamente para recuperar as assinaturas.
+       *[other] { $accounts } não estão neste { -device }: adicione as contas e importe novamente para recuperar as assinaturas.
+    }
+# Follows the sentences above. { $accounts } lists the accounts the file adds to this
+# device, signed out ("a, b and c"): passwords and sign-ins are never in the file.
+settings-backup-replace-added = Também adiciona { $accounts }, sem sessão iniciada: inicie sessão quando terminar.

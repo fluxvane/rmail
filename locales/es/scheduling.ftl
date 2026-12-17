@@ -1,0 +1,75 @@
+# Send later and Scheduled: mail sent from this computer at a time picked.
+
+# The times Send later offers.
+scheduling-in-an-hour = En una hora
+scheduling-this-evening = Esta tarde
+scheduling-tomorrow-morning = Mañana por la mañana
+scheduling-monday-morning = El lunes por la mañana
+
+# { $when } is a day and time, like "tomorrow at 9:00 AM".
+scheduling-notice = Programado para { $when }. Mantén Nimbra abierto para enviarlo.
+scheduling-sample-mode = Modo de muestra: no se programa nada.
+scheduling-sample-mode-send = Modo de muestra: no se envía nada.
+# { $subject } is the message's subject, shortened.
+scheduling-not-scheduled = «{ $subject }» no se programó. Está en Borradores.
+scheduling-sent = Mensaje programado enviado: { $subject }
+scheduling-sent-now = Enviado: { $subject }
+scheduling-gone = «{ $subject }» ya no está en Borradores: mira en Enviados si salió.
+scheduling-not-sent = «{ $subject }» no se envió. Sigue programado y se volverá a intentar a su hora.
+scheduling-not-saved = No se pudo guardar la programación.
+scheduling-not-cancelled = No se pudo cancelar la programación.
+scheduling-cancelled = Programación cancelada. Está en Borradores.
+scheduling-being-sent = Se está enviando ahora.
+scheduling-no-longer = Ya no está programado.
+scheduling-not-connected = Esta cuenta no está conectada ahora mismo.
+# { $when } is a full date and time.
+scheduling-rescheduled = Reprogramado para el { $when }.
+scheduling-opened-draft = Este mensaje está programado para el { $when }. Tus cambios mantienen esa hora; Enviar lo envía ahora.
+
+# A scheduled message's row and toolbar. { $when } is a day and time, like "Mon 9:00 AM".
+scheduling-sends = Se envía: { $when }
+# Who it goes to, on its row: { $names } is a list of names.
+scheduling-to = Para: { $names }
+scheduling-to-nobody = Para: (sin destinatarios)
+# Its recipients are not read yet.
+scheduling-to-unknown = Para: …
+scheduling-send-now = Enviar ahora
+scheduling-sending = Enviando…
+scheduling-send-it-now = Enviarlo ahora
+scheduling-change-time = Cambiar hora
+scheduling-change-time-tip = Cambiar cuándo se envía
+scheduling-cancel = Cancelar programación
+scheduling-cancel-tip = Cancelar programación: se queda en Borradores
+
+# The Snooze menu, also used for Send later and Change time.
+snooze-menu-title = Posponer
+snooze-menu-title-send-later = Enviar más tarde
+snooze-menu-title-reschedule = Cambiar hora
+# The button under the calendar.
+snooze-menu-confirm = Posponer
+snooze-menu-confirm-send-later = Programar
+snooze-menu-confirm-reschedule = Reprogramar
+snooze-menu-pick-later = Elige una hora posterior
+snooze-menu-later-today = Más tarde hoy
+snooze-menu-in-three-hours = En tres horas
+snooze-menu-tomorrow = Mañana
+snooze-menu-tomorrow-evening = Mañana por la tarde
+snooze-menu-this-weekend = Este fin de semana
+snooze-menu-next-week = La próxima semana
+# { $time } is a time of day, like "4:45 PM".
+snooze-menu-today = Hoy, { $time }
+snooze-menu-pick-date = Elegir fecha
+# A switch: bring the conversation back only if nobody has answered by then.
+snooze-menu-no-reply = Solo si nadie responde
+snooze-menu-quick-times = Horas rápidas
+snooze-menu-time = Hora
+snooze-menu-time-placeholder = Cualquier hora, como 16:45
+snooze-menu-not-a-time = No es una hora
+# The calendar's column heads, one letter each, the week starting on Monday.
+snooze-menu-monday = L
+snooze-menu-tuesday = M
+snooze-menu-wednesday = X
+snooze-menu-thursday = J
+snooze-menu-friday = V
+snooze-menu-saturday = S
+snooze-menu-sunday = D

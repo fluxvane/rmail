@@ -1,0 +1,126 @@
+# The message list: its header, rows, selection and empty states.
+
+## Threads picked: the toolbar that takes the list header's place
+
+# Every thread of the list is picked; { $n } is how many.
+list-all-selected = Mind a(z) { $n } kijelölve
+# Some threads are picked; { $n } is how many.
+list-selected = { $n } kijelölve
+list-select-all = Az összes kijelölése
+list-clear-selection = Kijelölés törlése
+# Select all stops at a limit. { $count } is that number, written with its thousands separator.
+list-selected-first =
+    { $n ->
+        [one] Az első { $count } beszélgetés kijelölve.
+       *[other] Az első { $count } beszélgetés kijelölve.
+    }
+# The heading beside the list when several threads are picked.
+list-bulk-selected =
+    { $n ->
+        [one] { $n } beszélgetés kijelölve
+       *[other] { $n } beszélgetés kijelölve
+    }
+
+## Actions on picked threads, and on a row's hover buttons
+
+list-mark-done = Késznek jelölés
+list-move-to-inbox = Áthelyezés a Bejövőbe
+list-read-or-unread = Olvasott vagy olvasatlan
+list-star = Csillagozás
+list-label = Címke
+list-move-to = Áthelyezés
+list-snooze = Halasztás
+list-spam = Spam
+list-trash = Kuka
+list-select = Kijelölés
+list-deselect = Kijelölés megszüntetése
+list-saving-to-drafts = Mentés a Piszkozatokba
+list-scheduled-to-send = Küldésre ütemezve
+list-remind-if-no-reply = Emlékeztessen, ha 3 napig nincs válasz
+
+## Pull to refresh
+
+list-pull-to-refresh = Húzza le a frissítéshez
+list-release-to-refresh = Engedje el a frissítéshez
+list-checking-for-mail = Levelek ellenőrzése…
+# Shown when a refresh has finished.
+list-pull-done = Kész
+
+## The list's header
+
+# Filter: every thread.
+list-filter-all = Összes
+# Filter: unread threads only.
+list-filter-unread = Olvasatlan
+list-filter-needs-reply = Válaszra vár
+list-compose = Új levél
+list-new-message = Új üzenet
+
+## Empty mailboxes
+
+# { $mailbox } is the mailbox's name, such as Inbox.
+list-empty-search-title = Nincs találat
+# { $query } is what was searched for.
+list-empty-search-line = Semmi sem felel meg ennek: „{ $query }”.
+list-search-for = Találatok a következőre: „{ $query }”
+list-search-count =
+    { $n ->
+        [one] { $count } találat
+       *[other] { $count } találat
+    }
+list-search-about =
+    { $n ->
+        [one] Kb. { $count } találat
+       *[other] Kb. { $count } találat
+    }
+list-empty-unlisted-title = Még nincs itt minden
+list-empty-unlisted-line = A többit nem sikerült ellenőrizni. Töltse újra a próbálkozáshoz.
+# { $mailbox } is the mailbox's name, such as Snoozed.
+list-empty-title = Nincs semmi itt: { $mailbox }
+list-empty-snoozed-line = Nyomja meg a H billentyűt egy szálon, hogy későbbre félretegye.
+list-empty-scheduled-line = A Küldés később funkcióval küldött üzenetek itt várnak, amíg el nem mennek.
+list-empty-reminders-line = Nyomja meg a H billentyűt, és válassza az „Emlékeztessen, ha nincs válasz” lehetőséget, hogy szóljunk, ha senki sem válaszol.
+list-empty-line = A szálak itt jelennek meg.
+
+## Beside the list, before a conversation is opened
+
+# Under the mailbox's name. { $count } is { $n } written with its thousands separator.
+list-idle-unread =
+    { $n ->
+        [0] Nincs olvasatlan.
+        [one] { $count } olvasatlan beszélgetés.
+       *[other] { $count } olvasatlan beszélgetés.
+    }
+# Beside the J and K keys: they move through the list.
+list-idle-move = Lépkedés
+# Beside the Return key: it opens the conversation.
+list-idle-open = Megnyitás
+
+## Inbox Zero
+
+list-inbox-zero = Inbox Zero.
+# "Press ⌘Z to undo": the words before and after the key.
+list-undo-press = Nyomja meg:
+list-undo-after = a visszavonáshoz
+# The Undo key, when no other key is set for it.
+list-undo-key = { -mod }Z
+
+## The mailbox a search result is in
+
+list-mailbox-scheduled = Ütemezett
+list-mailbox-trash = Kuka
+list-mailbox-spam = Spam
+list-mailbox-inbox = Bejövő
+list-mailbox-drafts = Piszkozatok
+list-mailbox-sent = Elküldött
+list-mailbox-done = Kész
+
+## The list's sections
+
+list-section-starred = CSILLAGOZOTT
+list-section-rest = MINDEN MÁS
+
+## Dragging threads
+
+list-drag-other-account = Ezek a beszélgetések egy másik fiókhoz tartoznak.
+list-drag-already-in-inbox = Már a Bejövőben van.

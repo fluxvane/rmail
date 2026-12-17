@@ -1,0 +1,136 @@
+# The message list: its header, rows, selection and empty states.
+
+## Threads picked: the toolbar that takes the list header's place
+
+# Every thread of the list is picked; { $n } is how many.
+list-all-selected = Zaznaczono wszystkie ({ $n })
+# Some threads are picked; { $n } is how many.
+list-selected = Zaznaczono: { $n }
+list-select-all = Zaznacz wszystko
+list-clear-selection = Wyczyść zaznaczenie
+# Select all stops at a limit. { $count } is that number, written with its thousands separator.
+list-selected-first =
+    { $n ->
+        [one] Zaznaczono pierwszy { $count } wątek.
+        [few] Zaznaczono pierwsze { $count } wątki.
+        [many] Zaznaczono pierwszych { $count } wątków.
+       *[other] Zaznaczono pierwsze { $count } wątku.
+    }
+# The heading beside the list when several threads are picked.
+list-bulk-selected =
+    { $n ->
+        [one] { $n } wątek, zaznaczony
+        [few] { $n } wątki, zaznaczone
+        [many] { $n } wątków, zaznaczonych
+       *[other] { $n } wątku, zaznaczone
+    }
+
+## Actions on picked threads, and on a row's hover buttons
+
+list-mark-done = Oznacz jako gotowe
+list-move-to-inbox = Przenieś do Odebranych
+list-read-or-unread = Przeczytane lub nie
+list-star = Gwiazdka
+list-label = Etykieta
+list-move-to = Przenieś do
+list-snooze = Odłóż
+list-spam = Spam
+list-trash = Kosz
+list-select = Zaznacz
+list-deselect = Odznacz
+list-saving-to-drafts = Zapisywanie w wersjach roboczych
+list-scheduled-to-send = Zaplanowano wysłanie
+list-remind-if-no-reply = Przypomnij, jeśli brak odpowiedzi w 3 dni
+
+## Pull to refresh
+
+list-pull-to-refresh = Pociągnij, aby odświeżyć
+list-release-to-refresh = Puść, aby odświeżyć
+list-checking-for-mail = Sprawdzanie poczty…
+# Shown when a refresh has finished.
+list-pull-done = Gotowe
+
+## The list's header
+
+# Filter: every thread.
+list-filter-all = Wszystkie
+# Filter: unread threads only.
+list-filter-unread = Nieprzeczytane
+list-filter-needs-reply = Czeka na odpowiedź
+list-compose = Napisz
+list-new-message = Nowa wiadomość
+
+## Empty mailboxes
+
+# { $mailbox } is the mailbox's name, such as Inbox.
+list-empty-search-title = Brak wyników
+# { $query } is what was searched for.
+list-empty-search-line = Nic nie pasuje do „{ $query }”.
+list-search-for = Wyniki dla „{ $query }”
+list-search-count =
+    { $n ->
+        [one] { $count } wynik
+        [few] { $count } wyniki
+        [many] { $count } wyników
+       *[other] { $count } wyniku
+    }
+list-search-about =
+    { $n ->
+        [one] Około { $count } wyniku
+        [few] Około { $count } wyników
+        [many] Około { $count } wyników
+       *[other] Około { $count } wyniku
+    }
+list-empty-unlisted-title = Jeszcze nie wszystko tu jest
+list-empty-unlisted-line = Reszty nie udało się sprawdzić. Odśwież, aby spróbować ponownie.
+# { $mailbox } is the mailbox's name, such as Snoozed.
+list-empty-title = { $mailbox }: pusto
+list-empty-snoozed-line = Naciśnij H na wątku, aby odłożyć go na później.
+list-empty-scheduled-line = Wiadomości wysyłane później czekają tu, aż wyjdą.
+list-empty-reminders-line = Naciśnij H i wybierz „Przypomnij, jeśli brak odpowiedzi”, aby dowiedzieć się, gdy nikt nie odpowie.
+list-empty-line = Tu pojawią się wątki.
+
+## Beside the list, before a conversation is opened
+
+# Under the mailbox's name. { $count } is { $n } written with its thousands separator.
+list-idle-unread =
+    { $n ->
+        [0] Nic nieprzeczytanego.
+        [one] { $count } nieprzeczytany wątek.
+        [few] { $count } nieprzeczytane wątki.
+        [many] { $count } nieprzeczytanych wątków.
+       *[other] { $count } nieprzeczytanego wątku.
+    }
+# Beside the J and K keys: they move through the list.
+list-idle-move = Przeglądaj
+# Beside the Return key: it opens the conversation.
+list-idle-open = Otwórz
+
+## Inbox Zero
+
+list-inbox-zero = Inbox Zero.
+# "Press ⌘Z to undo": the words before and after the key.
+list-undo-press = Naciśnij
+list-undo-after = aby cofnąć
+# The Undo key, when no other key is set for it.
+list-undo-key = { -mod }Z
+
+## The mailbox a search result is in
+
+list-mailbox-scheduled = Zaplanowane
+list-mailbox-trash = Kosz
+list-mailbox-spam = Spam
+list-mailbox-inbox = Odebrane
+list-mailbox-drafts = Wersje robocze
+list-mailbox-sent = Wysłane
+list-mailbox-done = Gotowe
+
+## The list's sections
+
+list-section-starred = OZNACZONE GWIAZDKĄ
+list-section-rest = CAŁA RESZTA
+
+## Dragging threads
+
+list-drag-other-account = Te wątki należą do innego konta.
+list-drag-already-in-inbox = Już w Odebranych.

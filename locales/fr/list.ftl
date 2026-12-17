@@ -1,0 +1,134 @@
+# The message list: its header, rows, selection and empty states.
+
+## Threads picked: the toolbar that takes the list header's place
+
+# Every thread of the list is picked; { $n } is how many.
+list-all-selected =
+    { $n ->
+        [one] { $n } sélectionnée
+       *[other] Les { $n } sélectionnées
+    }
+# Some threads are picked; { $n } is how many.
+list-selected =
+    { $n ->
+        [one] { $n } sélectionnée
+       *[other] { $n } sélectionnées
+    }
+list-select-all = Tout sélectionner
+list-clear-selection = Effacer la sélection
+# Select all stops at a limit. { $count } is that number, written with its thousands separator.
+list-selected-first =
+    { $n ->
+        [one] Les { $count } premières conversations sont sélectionnées.
+       *[other] Les { $count } premières conversations sont sélectionnées.
+    }
+# The heading beside the list when several threads are picked.
+list-bulk-selected =
+    { $n ->
+        [one] { $n } conversation sélectionnée
+       *[other] { $n } conversations sélectionnées
+    }
+
+## Actions on picked threads, and on a row's hover buttons
+
+list-mark-done = Marquer comme terminé
+list-move-to-inbox = Remettre dans la boîte de réception
+list-read-or-unread = Lu ou non lu
+list-star = Suivre
+list-label = Libellé
+list-move-to = Déplacer vers
+list-snooze = Reporter
+list-spam = Spam
+list-trash = Corbeille
+list-select = Sélectionner
+list-deselect = Désélectionner
+list-saving-to-drafts = Enregistrement dans Brouillons
+list-scheduled-to-send = Envoi programmé
+list-remind-if-no-reply = Me le rappeler sans réponse sous 3 jours
+
+## Pull to refresh
+
+list-pull-to-refresh = Tirez pour actualiser
+list-release-to-refresh = Relâchez pour actualiser
+list-checking-for-mail = Relève du courrier…
+# Shown when a refresh has finished.
+list-pull-done = Terminé
+
+## The list's header
+
+# Filter: every thread.
+list-filter-all = Tous
+# Filter: unread threads only.
+list-filter-unread = Non lus
+list-filter-needs-reply = À répondre
+list-compose = Rédiger
+list-new-message = Nouveau message
+
+## Empty mailboxes
+
+# { $mailbox } is the mailbox's name, such as Inbox.
+list-empty-search-title = Aucun résultat
+# { $query } is what was searched for.
+list-empty-search-line = Rien ne correspond à « { $query } ».
+list-search-for = Résultats pour « { $query } »
+list-search-count =
+    { $n ->
+        [one] { $count } résultat
+       *[other] { $count } résultats
+    }
+list-search-about =
+    { $n ->
+        [one] Environ { $count } résultat
+       *[other] Environ { $count } résultats
+    }
+list-empty-unlisted-title = Tout n’est pas encore là
+list-empty-unlisted-line = Le reste n’a pas pu être vérifié. Rechargez pour réessayer.
+# { $mailbox } is the mailbox's name, such as Snoozed.
+list-empty-title = Rien dans { $mailbox }
+list-empty-snoozed-line = Appuyez sur H sur une conversation pour la mettre de côté jusqu’à plus tard.
+list-empty-scheduled-line = Les messages envoyés plus tard attendent ici leur départ.
+list-empty-reminders-line = Appuyez sur H et choisissez « Me le rappeler sans réponse » pour être prévenu quand personne ne répond.
+list-empty-line = Les conversations apparaîtront ici.
+
+## Beside the list, before a conversation is opened
+
+# Under the mailbox's name. { $count } is { $n } written with its thousands separator.
+list-idle-unread =
+    { $n ->
+        [0] Rien de non lu.
+        [one] { $count } conversation non lue.
+       *[other] { $count } conversations non lues.
+    }
+# Beside the J and K keys: they move through the list.
+list-idle-move = Naviguer
+# Beside the Return key: it opens the conversation.
+list-idle-open = Ouvrir
+
+## Inbox Zero
+
+list-inbox-zero = Inbox Zero.
+# "Press ⌘Z to undo": the words before and after the key.
+list-undo-press = Appuyez sur
+list-undo-after = pour annuler
+# The Undo key, when no other key is set for it.
+list-undo-key = { -mod }Z
+
+## The mailbox a search result is in
+
+list-mailbox-scheduled = Programmés
+list-mailbox-trash = Corbeille
+list-mailbox-spam = Spam
+list-mailbox-inbox = Boîte de réception
+list-mailbox-drafts = Brouillons
+list-mailbox-sent = Envoyés
+list-mailbox-done = Terminé
+
+## The list's sections
+
+list-section-starred = SUIVIS
+list-section-rest = TOUT LE RESTE
+
+## Dragging threads
+
+list-drag-other-account = Ces conversations appartiennent à un autre compte.
+list-drag-already-in-inbox = Déjà dans la boîte de réception.

@@ -1,0 +1,121 @@
+# The message list: its header, rows, selection and empty states.
+
+## Threads picked: the toolbar that takes the list header's place
+
+# Every thread of the list is picked; { $n } is how many.
+list-all-selected = { $n }件すべてを選択中
+# Some threads are picked; { $n } is how many.
+list-selected = { $n }件を選択中
+list-select-all = すべてを選択
+list-clear-selection = 選択を解除
+# Select all stops at a limit. { $count } is that number, written with its thousands separator.
+list-selected-first =
+    { $n ->
+       *[other] 最初の{ $count }件の会話を選択しました。
+    }
+# The heading beside the list when several threads are picked.
+list-bulk-selected =
+    { $n ->
+       *[other] { $n }件の会話を選択中
+    }
+
+## Actions on picked threads, and on a row's hover buttons
+
+list-mark-done = 完了にする
+list-move-to-inbox = 受信ボックスに移動
+list-read-or-unread = 既読/未読
+list-star = スター
+list-label = ラベル
+list-move-to = 移動
+list-snooze = スヌーズ
+list-spam = 迷惑メール
+list-trash = ゴミ箱
+list-select = 選択
+list-deselect = 選択を解除
+list-saving-to-drafts = 下書きに保存中
+list-scheduled-to-send = 送信予定
+list-remind-if-no-reply = 3日以内に返信がなければ通知
+
+## Pull to refresh
+
+list-pull-to-refresh = 引っ張って更新
+list-release-to-refresh = 指を離して更新
+list-checking-for-mail = 新着メールを確認中…
+# Shown when a refresh has finished.
+list-pull-done = 完了
+
+## The list's header
+
+# Filter: every thread.
+list-filter-all = すべて
+# Filter: unread threads only.
+list-filter-unread = 未読
+list-filter-needs-reply = 要返信
+list-compose = 作成
+list-new-message = 新規メッセージ
+
+## Empty mailboxes
+
+# { $mailbox } is the mailbox's name, such as Inbox.
+list-empty-search-title = 結果なし
+# { $query } is what was searched for.
+list-empty-search-line = 「{ $query }」に一致するものはありません。
+list-search-for = 「{ $query }」の検索結果
+list-search-count =
+    { $n ->
+       *[other] { $count }件の結果
+    }
+list-search-about =
+    { $n ->
+       *[other] 約{ $count }件の結果
+    }
+list-empty-unlisted-title = まだすべて揃っていません
+list-empty-unlisted-line = 残りを確認できませんでした。再読み込みしてもう一度お試しください。
+# { $mailbox } is the mailbox's name, such as Snoozed.
+list-empty-title = { $mailbox }には何もありません
+list-empty-snoozed-line = スレッドでHを押すと、あとまで片付けておけます。
+list-empty-scheduled-line = 「あとで送信」にしたメッセージは、送信されるまでここで待機します。
+list-empty-reminders-line = Hを押して「返信がなければ通知」を選ぶと、誰も返信しないときに知らせます。
+list-empty-line = スレッドはここに表示されます。
+
+## Beside the list, before a conversation is opened
+
+# Under the mailbox's name. { $count } is { $n } written with its thousands separator.
+list-idle-unread =
+    { $n ->
+        [0] 未読はありません。
+       *[other] 未読の会話 { $count }件
+    }
+# Beside the J and K keys: they move through the list.
+list-idle-move = 移動
+# Beside the Return key: it opens the conversation.
+list-idle-open = 開く
+
+## Inbox Zero
+
+list-inbox-zero = インボックスゼロ。
+# "Press ⌘Z to undo": the words before and after the key.
+list-undo-press = 取り消すには
+list-undo-after = を押します
+# The Undo key, when no other key is set for it.
+list-undo-key = { -mod }Z
+
+## The mailbox a search result is in
+
+list-mailbox-scheduled = 送信予定
+list-mailbox-trash = ゴミ箱
+list-mailbox-spam = 迷惑メール
+list-mailbox-inbox = 受信ボックス
+list-mailbox-drafts = 下書き
+list-mailbox-sent = 送信済み
+list-mailbox-done = 完了
+
+## The list's sections
+
+list-section-starred = スター付き
+list-section-rest = その他すべて
+
+## Dragging threads
+
+list-drag-other-account = それらの会話は別のアカウントのものです。
+list-drag-already-in-inbox = すでに受信ボックスにあります。

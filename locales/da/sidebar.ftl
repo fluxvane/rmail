@@ -1,0 +1,96 @@
+# The sidebar: its top bar, mailboxes, labels and the footer.
+
+## The top bar's buttons (tooltips)
+
+sidebar-toggle = Vis eller skjul indholdsoversigt
+sidebar-back = Tilbage
+sidebar-forward = Frem
+sidebar-check-mail = Tjek for ny mail
+
+## Offline
+
+sidebar-offline = Offline
+# The Offline pill when changes or mail wait to go out; $n is how many.
+sidebar-offline-waiting =
+    { $n ->
+        [one] Offline · { $n } ændring venter
+       *[other] Offline · { $n } ændringer venter
+    }
+sidebar-offline-detail = Ændringer gemmes og sendes, når forbindelsen er tilbage
+
+## Search field
+
+sidebar-search = Søg i mail
+sidebar-clear-search = Ryd søgning
+
+## Section titles, drawn in capitals
+
+sidebar-section-split = OPDELT INDBAKKE
+sidebar-section-accounts = KONTI
+sidebar-section-mailbox = POSTKASSE
+sidebar-section-labels = ETIKETTER
+# The labels section of an IMAP account, whose labels are folders.
+sidebar-section-folders = MAPPER
+sidebar-section-shared = DELTE
+
+## Rows
+
+sidebar-all-inboxes = Alle indbakker
+# A row standing for a section's hidden mailboxes; $n is how many.
+sidebar-hidden = { $n } skjult
+sidebar-hide-again = Skjul dem igen
+sidebar-new-label = Ny etiket
+sidebar-new-folder = Ny mappe
+# Tooltips on a label's arrow, which folds the labels nested in it away or back.
+sidebar-show-labels-inside = Vis etiketter heri
+sidebar-show-folders-inside = Vis mapper heri
+sidebar-hide-labels-inside = Skjul etiketter heri
+sidebar-hide-folders-inside = Skjul mapper heri
+
+## The sample mailbox's Split Inbox and labels
+
+sidebar-demo-team = Team
+sidebar-demo-calendar = Kalender
+sidebar-demo-newsletters = Nyhedsbreve
+sidebar-demo-other = Andet
+sidebar-demo-product = Produkt
+sidebar-demo-design = Design
+sidebar-demo-finance = Økonomi
+sidebar-demo-travel = Rejser
+# The Settings row's second line in the sample mailbox.
+sidebar-demo-accounts = Arbejde · 3 konti
+
+## Updates, above Settings
+
+# The update card's button.
+sidebar-update-restart = Genstart
+sidebar-update-install = Opdater
+# $version is the new version's number, such as 1.4.0.
+sidebar-update-ready = Nimbra { $version } er klar
+sidebar-update-available = Nimbra { $version } er tilgængelig
+sidebar-update-restart-detail = Genstart Nimbra for at opdatere
+sidebar-update-install-detail = Installer opdateringen
+# $version is the version just installed.
+sidebar-just-updated = Nimbra er opdateret til { $version }
+sidebar-read-changelog = Læs ændringsloggen
+sidebar-open-release-notes = Åbn versionsnoterne
+sidebar-dismiss = Luk
+
+## The Settings row at the bottom
+
+sidebar-settings = Indstillinger
+# Under every account's mailboxes: how many accounts there are.
+sidebar-accounts =
+    { $n ->
+        [one] { $n } konto
+       *[other] { $n } konti
+    }
+
+## Above Settings while mail is downloaded in the background, for the device: one click
+## opens the account's page in Settings › Accounts (Privacy & Security for several).
+
+sidebar-downloading = Henter mail
+# { $percent } is a whole number, 0 to 100.
+sidebar-downloading-percent = { $percent } %
+sidebar-downloading-tip = Din mail gemmes på denne computer, så den kan åbnes og søges i uden serveren
+sidebar-downloaded = Mail hentet

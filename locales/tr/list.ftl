@@ -1,0 +1,126 @@
+# The message list: its header, rows, selection and empty states.
+
+## Threads picked: the toolbar that takes the list header's place
+
+# Every thread of the list is picked; { $n } is how many.
+list-all-selected = { $n } öğenin tümü seçildi
+# Some threads are picked; { $n } is how many.
+list-selected = { $n } seçildi
+list-select-all = Tümünü seç
+list-clear-selection = Seçimi temizle
+# Select all stops at a limit. { $count } is that number, written with its thousands separator.
+list-selected-first =
+    { $n ->
+        [one] İlk { $count } görüşme seçildi.
+       *[other] İlk { $count } görüşme seçildi.
+    }
+# The heading beside the list when several threads are picked.
+list-bulk-selected =
+    { $n ->
+        [one] { $n } görüşme seçildi
+       *[other] { $n } görüşme seçildi
+    }
+
+## Actions on picked threads, and on a row's hover buttons
+
+list-mark-done = Bitti olarak işaretle
+list-move-to-inbox = Gelen kutusuna taşı
+list-read-or-unread = Okundu veya okunmadı
+list-star = Yıldızla
+list-label = Etiketle
+list-move-to = Taşı
+list-snooze = Ertele
+list-spam = Spam
+list-trash = Çöp Kutusu
+list-select = Seç
+list-deselect = Seçimi kaldır
+list-saving-to-drafts = Taslaklara kaydediliyor
+list-scheduled-to-send = Gönderilmek üzere planlandı
+list-remind-if-no-reply = 3 gün içinde yanıt gelmezse hatırlat
+
+## Pull to refresh
+
+list-pull-to-refresh = Yenilemek için çekin
+list-release-to-refresh = Yenilemek için bırakın
+list-checking-for-mail = Yeni posta denetleniyor…
+# Shown when a refresh has finished.
+list-pull-done = Tamam
+
+## The list's header
+
+# Filter: every thread.
+list-filter-all = Tümü
+# Filter: unread threads only.
+list-filter-unread = Okunmamış
+list-filter-needs-reply = Yanıt bekleyen
+list-compose = Oluştur
+list-new-message = Yeni ileti
+
+## Empty mailboxes
+
+# { $mailbox } is the mailbox's name, such as Inbox.
+list-empty-search-title = Sonuç yok
+# { $query } is what was searched for.
+list-empty-search-line = “{ $query }” ile eşleşen bir şey yok.
+list-search-for = “{ $query }” için sonuçlar
+list-search-count =
+    { $n ->
+        [one] { $count } sonuç
+       *[other] { $count } sonuç
+    }
+list-search-about =
+    { $n ->
+        [one] Yaklaşık { $count } sonuç
+       *[other] Yaklaşık { $count } sonuç
+    }
+list-empty-unlisted-title = Henüz hepsi burada değil
+list-empty-unlisted-line = Geri kalanı kontrol edilemedi. Yeniden denemek için yenileyin.
+# { $mailbox } is the mailbox's name, such as Snoozed.
+list-empty-title = { $mailbox } boş
+list-empty-snoozed-line = Bir görüşmeyi sonraya bırakmak için üzerindeyken H tuşuna basın.
+list-empty-scheduled-line = Daha sonra gönder ile gönderdiğiniz iletiler gidene kadar burada bekler.
+list-empty-reminders-line = Kimse yanıt vermediğinde haber almak için H tuşuna basıp “Yanıt gelmezse hatırlat”ı seçin.
+list-empty-line = Görüşmeler burada görünecek.
+
+## Beside the list, before a conversation is opened
+
+# Under the mailbox's name. { $count } is { $n } written with its thousands separator.
+list-idle-unread =
+    { $n ->
+        [0] Okunmamış görüşme yok.
+        [one] { $count } okunmamış görüşme.
+       *[other] { $count } okunmamış görüşme.
+    }
+# Beside the J and K keys: they move through the list.
+list-idle-move = Gezin
+# Beside the Return key: it opens the conversation.
+list-idle-open = Aç
+
+## Inbox Zero
+
+list-inbox-zero = Gelen kutusu sıfır.
+# "Press ⌘Z to undo": the words before and after the key.
+list-undo-press = Geri almak için
+list-undo-after = tuşuna basın
+# The Undo key, when no other key is set for it.
+list-undo-key = { -mod }Z
+
+## The mailbox a search result is in
+
+list-mailbox-scheduled = Planlananlar
+list-mailbox-trash = Çöp Kutusu
+list-mailbox-spam = Spam
+list-mailbox-inbox = Gelen Kutusu
+list-mailbox-drafts = Taslaklar
+list-mailbox-sent = Gönderilenler
+list-mailbox-done = Bitenler
+
+## The list's sections
+
+list-section-starred = YILDIZLI
+list-section-rest = DİĞER HER ŞEY
+
+## Dragging threads
+
+list-drag-other-account = Bu görüşmeler başka bir hesaba ait.
+list-drag-already-in-inbox = Zaten gelen kutusunda.

@@ -1,0 +1,136 @@
+# The message list: its header, rows, selection and empty states.
+
+## Threads picked: the toolbar that takes the list header's place
+
+# Every thread of the list is picked; { $n } is how many.
+list-all-selected = Выбраны все: { $n }
+# Some threads are picked; { $n } is how many.
+list-selected = Выбрано: { $n }
+list-select-all = Выбрать все
+list-clear-selection = Снять выбор
+# Select all stops at a limit. { $count } is that number, written with its thousands separator.
+list-selected-first =
+    { $n ->
+        [one] Выбрана первая { $count } цепочка.
+        [few] Выбраны первые { $count } цепочки.
+        [many] Выбраны первые { $count } цепочек.
+       *[other] Выбраны первые { $count } цепочки.
+    }
+# The heading beside the list when several threads are picked.
+list-bulk-selected =
+    { $n ->
+        [one] Выбрана { $n } цепочка
+        [few] Выбрано { $n } цепочки
+        [many] Выбрано { $n } цепочек
+       *[other] Выбрано { $n } цепочки
+    }
+
+## Actions on picked threads, and on a row's hover buttons
+
+list-mark-done = Отметить готовым
+list-move-to-inbox = Переместить во входящие
+list-read-or-unread = Прочитано или нет
+list-star = Пометить
+list-label = Ярлык
+list-move-to = Переместить
+list-snooze = Отложить
+list-spam = Спам
+list-trash = Корзина
+list-select = Выбрать
+list-deselect = Снять выбор
+list-saving-to-drafts = Сохранение в черновики
+list-scheduled-to-send = Запланировано к отправке
+list-remind-if-no-reply = Напомнить, если нет ответа 3 дня
+
+## Pull to refresh
+
+list-pull-to-refresh = Потяните, чтобы обновить
+list-release-to-refresh = Отпустите, чтобы обновить
+list-checking-for-mail = Проверка почты…
+# Shown when a refresh has finished.
+list-pull-done = Готово
+
+## The list's header
+
+# Filter: every thread.
+list-filter-all = Все
+# Filter: unread threads only.
+list-filter-unread = Непрочитанные
+list-filter-needs-reply = Ждут ответа
+list-compose = Написать
+list-new-message = Новое письмо
+
+## Empty mailboxes
+
+# { $mailbox } is the mailbox's name, such as Inbox.
+list-empty-search-title = Ничего не найдено
+# { $query } is what was searched for.
+list-empty-search-line = Нет совпадений с «{ $query }».
+list-search-for = Результаты по запросу «{ $query }»
+list-search-count =
+    { $n ->
+        [one] { $count } результат
+        [few] { $count } результата
+        [many] { $count } результатов
+       *[other] { $count } результата
+    }
+list-search-about =
+    { $n ->
+        [one] Примерно { $count } результат
+        [few] Примерно { $count } результата
+        [many] Примерно { $count } результатов
+       *[other] Примерно { $count } результата
+    }
+list-empty-unlisted-title = Ещё не всё здесь
+list-empty-unlisted-line = Остальное не удалось проверить. Обновите, чтобы повторить.
+# { $mailbox } is the mailbox's name, such as Snoozed.
+list-empty-title = Пусто: { $mailbox }
+list-empty-snoozed-line = Нажмите H на цепочке, чтобы отложить её на потом.
+list-empty-scheduled-line = Письма, отправленные позже, ждут здесь своего часа.
+list-empty-reminders-line = Нажмите H и выберите «Напомнить, если нет ответа», чтобы узнать, когда никто не ответит.
+list-empty-line = Здесь появятся цепочки.
+
+## Beside the list, before a conversation is opened
+
+# Under the mailbox's name. { $count } is { $n } written with its thousands separator.
+list-idle-unread =
+    { $n ->
+        [0] Непрочитанных нет.
+        [one] { $count } непрочитанная цепочка.
+        [few] { $count } непрочитанные цепочки.
+        [many] { $count } непрочитанных цепочек.
+       *[other] { $count } непрочитанной цепочки.
+    }
+# Beside the J and K keys: they move through the list.
+list-idle-move = Навигация
+# Beside the Return key: it opens the conversation.
+list-idle-open = Открыть
+
+## Inbox Zero
+
+list-inbox-zero = Входящие пусты.
+# "Press ⌘Z to undo": the words before and after the key.
+list-undo-press = Нажмите
+list-undo-after = для отмены
+# The Undo key, when no other key is set for it.
+list-undo-key = { -mod }Z
+
+## The mailbox a search result is in
+
+list-mailbox-scheduled = Запланированные
+list-mailbox-trash = Корзина
+list-mailbox-spam = Спам
+list-mailbox-inbox = Входящие
+list-mailbox-drafts = Черновики
+list-mailbox-sent = Отправленные
+list-mailbox-done = Готово
+
+## The list's sections
+
+list-section-starred = ПОМЕЧЕННЫЕ
+list-section-rest = ВСЁ ОСТАЛЬНОЕ
+
+## Dragging threads
+
+list-drag-other-account = Эти цепочки принадлежат другому аккаунту.
+list-drag-already-in-inbox = Уже во входящих.

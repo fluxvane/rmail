@@ -1,0 +1,16 @@
+/target
+.DS_Store
+dist/
+
+# Made by scripts/gpui-patch.sh sync: GPUI 0.3.0's crates plus patches/gpui.patch
+/third_party/gpui/
+tasks/
+
+# Local notes, kept outside the repo
+CLAUDE.md
+
+# Local agent working copies and settings
+.claude/
+
+# Local Cargo config (scripts/local-core.sh on)
+.cargo/config.toml

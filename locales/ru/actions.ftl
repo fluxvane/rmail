@@ -1,0 +1,218 @@
+# A row's right-click menu in the message list.
+
+actions-menu-mark-read = Отметить как прочитанное
+actions-menu-mark-unread = Отметить как непрочитанное
+actions-menu-star = Пометить
+actions-menu-unstar = Снять пометку
+actions-menu-mark-done = Отметить готовым
+actions-menu-move-to-inbox = Переместить во входящие
+actions-menu-move-to-trash = Переместить в корзину
+actions-menu-delete-forever = Удалить навсегда
+actions-menu-report-spam = Сообщить о спаме
+actions-menu-open-in-gmail = Открыть в Gmail
+actions-menu-find-from = Письма от { $address }
+actions-menu-find-with = Вся переписка с { $address }
+actions-menu-find-subject = Письма с этой темой
+
+# The pill shown while an account's mail first loads. { $service } is the provider's name ("Gmail").
+actions-menu-first-sync = Первая загрузка { $service }…
+# The same, for an account with no service name to show (IMAP, JMAP).
+actions-menu-first-sync-mail = Первая загрузка почты…
+# Beside it: how many conversations were kept so far.
+actions-menu-first-sync-count =
+    { $n ->
+        [one] { $n } цепочка
+        [few] { $n } цепочки
+        [many] { $n } цепочек
+       *[other] { $n } цепочки
+    }
+
+# The update pill. { $version } is Nimbra's version number.
+actions-menu-version = Nimbra { $version }
+actions-menu-restart = Перезапустить
+actions-menu-update = Обновить
+actions-menu-updating = Обновление до Nimbra { $version }…
+# How much of the update was downloaded, in megabytes. { $size } is a number like 12.4.
+actions-menu-downloaded = { $size } МБ
+actions-menu-checking = Проверка Nimbra { $version }…
+
+# Notices and the Undo pill.
+actions-menu-dismiss = Скрыть
+actions-menu-undo = Отменить
+actions-menu-undo-key = { -mod }Z
+# In the Undo pill once a message went.
+actions-menu-sent = Отправлено
+
+# The composer's From menu.
+actions-menu-edit-addresses = Изменить адреса…
+
+# The label picker.
+actions-menu-search = Поиск
+actions-menu-no-matches = Ничего не найдено
+actions-menu-labels-need-account = Для ярлыков нужен подключённый аккаунт.
+actions-menu-one-account = Выберите цепочки из одного аккаунта.
+actions-menu-no-labels = У вас пока нет ярлыков.
+actions-menu-create-new = Создать…
+
+# Move to: the system mailboxes, then labels.
+actions-menu-inbox = Входящие
+actions-menu-spam = Спам
+actions-menu-nowhere = Пока некуда переместить.
+
+actions-menu-copy = Скопировать
+actions-menu-open-link = Открыть ссылку
+actions-menu-copy-link = Скопировать ссылку
+
+# The composer's signature menu.
+actions-menu-no-signature = Без подписи
+actions-menu-edit-signatures = Изменить подписи…
+actions-menu-reset-signature = Вернуть сохранённую подпись
+# A signature saved without a name.
+actions-menu-untitled-signature = Без названия
+
+# A label's or folder's right-click menu in the sidebar.
+actions-menu-edit = Изменить…
+actions-menu-new-folder-inside = Новая вложенная папка…
+actions-menu-delete-folder = Удалить папку…
+actions-menu-new-label-inside = Новый вложенный ярлык…
+actions-menu-delete-label = Удалить ярлык…
+
+# A mailbox's right-click menu in the sidebar.
+actions-menu-show-in-sidebar = Показать в боковой панели
+actions-menu-show-mailbox = Показать { $name }
+actions-menu-show-all-hidden = Показать все
+actions-menu-sidebar-settings = Настройки боковой панели…
+actions-menu-hide-from-sidebar = Скрыть из боковой панели
+# Puts a sidebar section's mailboxes back in their first order. { $section } is "split" (the Split Inbox), "labels" or another.
+actions-menu-reset-order =
+    { $section ->
+        [split] Сбросить порядок разделённых входящих
+        [labels] Сбросить порядок ярлыков
+       *[other] Сбросить порядок папок
+    }
+# Deletes everything in Trash or Spam for good. { $bin } is "spam" or "trash".
+actions-menu-empty-bin =
+    { $bin ->
+        [spam] Очистить «Спам»…
+       *[trash] Очистить корзину…
+    }
+
+# The reading pane's ⋯ menu.
+actions-menu-reader-view = Режим чтения
+actions-menu-original = Показать оригинал
+actions-menu-forward-attachment = Переслать как вложение
+actions-menu-print-conversation = Напечатать цепочку…
+actions-menu-print-message = Напечатать это письмо…
+actions-menu-print = Напечатать…
+actions-menu-block-sender = Заблокировать отправителя
+actions-menu-unblock-sender = Разблокировать отправителя
+actions-menu-remind-if-no-reply = Напомнить, если нет ответа…
+
+# Emptying Spam or Trash. { $name } is the bin's name (actions-bin-spam or actions-bin-trash).
+
+actions-emptying = Очистка папки «{ $name }»…
+actions-empty-already = Папка «{ $name }» уже пуста.
+actions-emptied =
+    { $n ->
+        [one] Из папки «{ $name }» навсегда удалено { $n } письмо.
+        [few] Из папки «{ $name }» навсегда удалено { $n } письма.
+        [many] Из папки «{ $name }» навсегда удалено { $n } писем.
+       *[other] Из папки «{ $name }» навсегда удалено { $n } письма.
+    }
+# Shown with the error that stopped it.
+actions-empty-failed = Папка «{ $name }» не очищена
+# { $email } is another account's address.
+actions-empty-other-account = Чтобы очистить папку «{ $name }» в { $email }, откройте этот аккаунт и один раз очистите её там.
+
+# Trash or Spam, as the sidebar names it.
+actions-bin-spam = Спам
+actions-bin-trash = Корзина
+
+# Deleting permanently.
+actions-deleted-forever =
+    { $n ->
+        [one] Навсегда удалена { $n } цепочка.
+        [few] Навсегда удалено { $n } цепочки.
+        [many] Навсегда удалено { $n } цепочек.
+       *[other] Навсегда удалено { $n } цепочки.
+    }
+# { $email } is another account's address.
+actions-delete-other-account = Чтобы удалить навсегда из { $email }, откройте этот аккаунт и один раз удалите там.
+
+# The Undo pill after several picked conversations leave the list. { $n } is how many.
+actions-removed-many-discarded = Удалено: { $n }
+actions-removed-many-trash = В корзине: { $n }
+actions-removed-many-inbox = Во входящих: { $n }
+actions-removed-many-spam = В спаме: { $n }
+actions-removed-many-restored = Восстановлено: { $n }
+actions-removed-many-done = Готово: { $n }
+
+# The Undo pill after one conversation leaves the list.
+actions-removed-discarded = Черновик удалён
+actions-removed-trash = Перемещено в корзину
+actions-removed-inbox = Перемещено во входящие
+actions-removed-spam = Отмечено как спам
+actions-removed-restored = Восстановлено
+actions-removed-done = Отмечено готовым
+
+# The times offered when snoozing.
+actions-snooze-later-today = Сегодня позже
+actions-snooze-in-three-hours = Через три часа
+actions-snooze-tomorrow-morning = Завтра утром
+actions-snooze-this-weekend = В эти выходные
+actions-snooze-next-week = На следующей неделе
+actions-snooze-no-reply-three-days = Напомнить, если нет ответа 3 дня
+actions-snooze-no-reply-week = Напомнить, если нет ответа неделю
+
+# After snoozing. { $when } is the date and time it comes back ("Fri, Nov 21, 9:41 PM").
+actions-snoozed-reminder = Если никто не ответит, верну в { $when }
+actions-snoozed-until = Отложено до { $when }
+# The same, as a notice: { $said } is one of the two above.
+actions-snoozed-notice = { $said }.
+
+# A snoozed conversation coming back: the notification's title.
+actions-woke-no-reply = Ответа пока нет
+actions-woke-back = Вернулось из отложенных
+# The notice: { $title } is one of the two above, { $subject } the conversation's subject.
+actions-woke-notice = { $title }: { $subject }
+
+actions-account-offline = Этот аккаунт сейчас не подключён.
+actions-not-in-mailbox = Этой цепочки больше нет в открытой папке.
+
+# Marking done what may be done already.
+actions-marked-done = Отмечено готовым.
+actions-done-already =
+    { $n ->
+        [1] Эта цепочка уже готова.
+       *[other] Эти цепочки уже готовы.
+    }
+
+# The swipe actions, as Settings › General › Swipe Actions names them.
+actions-swipe-none = Нет
+actions-swipe-done = Готово
+actions-swipe-snooze = Отложить
+actions-swipe-trash = Корзина
+actions-swipe-read = Прочитано
+actions-swipe-star = Пометка
+
+# The buttons behind a swiped row: the word under the icon (short), and the full name in
+# its tooltip.
+actions-swipe-button-inbox = Входящие
+actions-swipe-button-inbox-tip = Переместить во входящие
+actions-swipe-button-done = Готово
+actions-swipe-button-done-tip = Отметить готовым
+actions-swipe-button-snooze = Отложить
+actions-swipe-button-snooze-tip = Отложить
+actions-swipe-button-delete = Удалить
+actions-swipe-button-delete-tip = Удалить навсегда
+actions-swipe-button-trash = Корзина
+actions-swipe-button-trash-tip = Переместить в корзину
+actions-swipe-button-read = Прочитано
+actions-swipe-button-read-tip = Отметить как прочитанное
+actions-swipe-button-unread = Непрочитано
+actions-swipe-button-unread-tip = Отметить как непрочитанное
+actions-swipe-button-star = Пометить
+actions-swipe-button-star-tip = Пометить
+actions-swipe-button-unstar = Снять
+actions-swipe-button-unstar-tip = Снять пометку
+actions-menu-send-now = Отправить сейчас

@@ -1,0 +1,209 @@
+# A row's right-click menu in the message list.
+
+actions-menu-mark-read = 標示為已讀
+actions-menu-mark-unread = 標示為未讀
+actions-menu-star = 加上星號
+actions-menu-unstar = 移除星號
+actions-menu-mark-done = 標示為完成
+actions-menu-move-to-inbox = 移到收件匣
+actions-menu-move-to-trash = 移到垃圾桶
+actions-menu-delete-forever = 永久刪除
+actions-menu-report-spam = 回報垃圾郵件
+actions-menu-open-in-gmail = 在 Gmail 中打開
+actions-menu-find-from = 來自 { $address } 的郵件
+actions-menu-find-with = 與 { $address } 的所有郵件
+actions-menu-find-subject = 此主旨的郵件
+
+# The pill shown while an account's mail first loads. { $service } is the provider's name ("Gmail").
+actions-menu-first-sync = 首次載入 { $service }…
+# The same, for an account with no service name to show (IMAP, JMAP).
+actions-menu-first-sync-mail = 首次載入郵件…
+# Beside it: how many conversations were kept so far.
+actions-menu-first-sync-count =
+    { $n ->
+       *[other] { $n } 個對話
+    }
+
+# The update pill. { $version } is Nimbra's version number.
+actions-menu-version = Nimbra { $version }
+actions-menu-restart = 重新啟動
+actions-menu-update = 更新
+actions-menu-updating = 正在更新至 Nimbra { $version }…
+# How much of the update was downloaded, in megabytes. { $size } is a number like 12.4.
+actions-menu-downloaded = { $size } MB
+actions-menu-checking = 正在檢查 Nimbra { $version }…
+
+# Notices and the Undo pill.
+actions-menu-dismiss = 關閉
+actions-menu-undo = 還原
+actions-menu-undo-key = { -mod }Z
+# In the Undo pill once a message went.
+actions-menu-sent = 已寄出
+
+# The composer's From menu.
+actions-menu-edit-addresses = 編輯地址…
+
+# The label picker.
+actions-menu-search = 搜尋
+actions-menu-no-matches = 沒有相符項目
+actions-menu-labels-need-account = 標籤需要已連線的帳號。
+actions-menu-one-account = 請選擇同一個帳號中的對話。
+actions-menu-no-labels = 你還沒有任何標籤。
+actions-menu-create-new = 新增…
+
+# Move to: the system mailboxes, then labels.
+actions-menu-inbox = 收件匣
+actions-menu-spam = 垃圾郵件
+actions-menu-nowhere = 目前沒有可移動到的位置。
+
+actions-menu-copy = 拷貝
+actions-menu-open-link = 打開連結
+actions-menu-copy-link = 拷貝連結
+
+# The composer's signature menu.
+actions-menu-no-signature = 無簽名
+actions-menu-edit-signatures = 編輯簽名…
+actions-menu-reset-signature = 恢復已儲存的簽名
+# A signature saved without a name.
+actions-menu-untitled-signature = 未命名
+
+# A label's or folder's right-click menu in the sidebar.
+actions-menu-edit = 編輯…
+actions-menu-new-folder-inside = 在其中新增資料夾…
+actions-menu-delete-folder = 刪除資料夾…
+actions-menu-new-label-inside = 在其中新增標籤…
+actions-menu-delete-label = 刪除標籤…
+
+# A mailbox's right-click menu in the sidebar.
+actions-menu-show-in-sidebar = 在側邊欄中顯示
+actions-menu-show-mailbox = 顯示{ $name }
+actions-menu-show-all-hidden = 全部顯示
+actions-menu-sidebar-settings = 側邊欄設定…
+actions-menu-hide-from-sidebar = 從側邊欄隱藏
+# Puts a sidebar section's mailboxes back in their first order. { $section } is "split" (the Split Inbox), "labels" or another.
+actions-menu-reset-order =
+    { $section ->
+        [split] 重置分類收件匣順序
+        [labels] 重置標籤順序
+       *[other] 重置信箱順序
+    }
+# Deletes everything in Trash or Spam for good. { $bin } is "spam" or "trash".
+actions-menu-empty-bin =
+    { $bin ->
+        [spam] 清空垃圾郵件…
+       *[trash] 清空垃圾桶…
+    }
+
+# The reading pane's ⋯ menu.
+actions-menu-reader-view = 切換至閱讀器檢視
+actions-menu-original = 切換至原始內容
+actions-menu-forward-attachment = 以附件形式轉寄
+actions-menu-print-conversation = 列印對話…
+actions-menu-print-message = 列印此郵件…
+actions-menu-print = 列印…
+actions-menu-block-sender = 封鎖寄件人
+actions-menu-unblock-sender = 解除封鎖寄件人
+actions-menu-remind-if-no-reply = 無回覆時提醒我…
+
+# Emptying Spam or Trash. { $name } is the bin's name (actions-bin-spam or actions-bin-trash).
+
+actions-emptying = 正在清空{ $name }…
+actions-empty-already = { $name }原本就是空的。
+actions-emptied =
+    { $n ->
+       *[other] 已從{ $name }永久刪除 { $n } 封郵件。
+    }
+# Shown with the error that stopped it.
+actions-empty-failed = { $name }未清空
+# { $email } is another account's address.
+actions-empty-other-account = 若要清空 { $email } 的{ $name }，請打開該帳號並在那裡清空一次。
+
+# Trash or Spam, as the sidebar names it.
+actions-bin-spam = 垃圾郵件
+actions-bin-trash = 垃圾桶
+
+# Deleting permanently.
+actions-deleted-forever =
+    { $n ->
+       *[other] 已永久刪除 { $n } 個對話。
+    }
+# { $email } is another account's address.
+actions-delete-other-account = 若要從 { $email } 永久刪除，請打開該帳號並在那裡刪除一次。
+
+# The Undo pill after several picked conversations leave the list. { $n } is how many.
+actions-removed-many-discarded = 已捨棄 { $n } 個
+actions-removed-many-trash = 已將 { $n } 個移到垃圾桶
+actions-removed-many-inbox = 已將 { $n } 個移到收件匣
+actions-removed-many-spam = 已將 { $n } 個回報為垃圾郵件
+actions-removed-many-restored = 已復原 { $n } 個
+actions-removed-many-done = 已將 { $n } 個標示為完成
+
+# The Undo pill after one conversation leaves the list.
+actions-removed-discarded = 已捨棄草稿
+actions-removed-trash = 已移到垃圾桶
+actions-removed-inbox = 已移到收件匣
+actions-removed-spam = 已回報為垃圾郵件
+actions-removed-restored = 已復原
+actions-removed-done = 已標示為完成
+
+# The times offered when snoozing.
+actions-snooze-later-today = 今天稍晚
+actions-snooze-in-three-hours = 三小時後
+actions-snooze-tomorrow-morning = 明天早上
+actions-snooze-this-weekend = 本週末
+actions-snooze-next-week = 下週
+actions-snooze-no-reply-three-days = 3 天內沒有回覆時提醒我
+actions-snooze-no-reply-week = 一週內沒有回覆時提醒我
+
+# After snoozing. { $when } is the date and time it comes back ("Fri, Nov 21, 9:41 PM").
+actions-snoozed-reminder = 如果沒有人回覆，我會在 { $when } 把它帶回來
+actions-snoozed-until = 已延後至 { $when }
+# The same, as a notice: { $said } is one of the two above.
+actions-snoozed-notice = { $said }。
+
+# A snoozed conversation coming back: the notification's title.
+actions-woke-no-reply = 尚未收到回覆
+actions-woke-back = 延後時間已到
+# The notice: { $title } is one of the two above, { $subject } the conversation's subject.
+actions-woke-notice = { $title }：{ $subject }
+
+actions-account-offline = 此帳號目前未連線。
+actions-not-in-mailbox = 此對話已不在目前打開的信箱中。
+
+# Marking done what may be done already.
+actions-marked-done = 已標示為完成。
+actions-done-already =
+    { $n ->
+        [1] 此對話已經完成。
+       *[other] 這些對話已經完成。
+    }
+
+# The swipe actions, as Settings › General › Swipe Actions names them.
+actions-swipe-none = 無
+actions-swipe-done = 完成
+actions-swipe-snooze = 延後
+actions-swipe-trash = 垃圾桶
+actions-swipe-read = 已讀
+actions-swipe-star = 星號
+
+# The buttons behind a swiped row: the word under the icon (short), and the full name in
+# its tooltip.
+actions-swipe-button-inbox = 收件匣
+actions-swipe-button-inbox-tip = 移到收件匣
+actions-swipe-button-done = 完成
+actions-swipe-button-done-tip = 標示為完成
+actions-swipe-button-snooze = 延後
+actions-swipe-button-snooze-tip = 延後
+actions-swipe-button-delete = 刪除
+actions-swipe-button-delete-tip = 永久刪除
+actions-swipe-button-trash = 垃圾桶
+actions-swipe-button-trash-tip = 移到垃圾桶
+actions-swipe-button-read = 已讀
+actions-swipe-button-read-tip = 標示為已讀
+actions-swipe-button-unread = 未讀
+actions-swipe-button-unread-tip = 標示為未讀
+actions-swipe-button-star = 星號
+actions-swipe-button-star-tip = 加上星號
+actions-swipe-button-unstar = 取消星號
+actions-swipe-button-unstar-tip = 移除星號
+actions-menu-send-now = 立即傳送

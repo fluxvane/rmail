@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Name=Nimbra
+GenericName=Email Client
+Comment=A calm, fast email client
+Exec=nimbra %u
+Icon=com.riangle.nimbra
+Terminal=false
+Categories=Network;Email;
+MimeType=x-scheme-handler/mailto;
+Keywords=mail;email;gmail;outlook;imap;inbox;
+StartupNotify=true
+StartupWMClass=com.riangle.nimbra
