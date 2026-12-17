@@ -31,6 +31,8 @@ pub(super) enum PaletteRun {
     NewLabel,
     /// Searches mail for the words.
     Search(String),
+    /// Deletes every loaded thread whose subject contains the typed query.
+    DeleteBySubject,
 }
 
 /// A row of the bar.
@@ -86,6 +88,7 @@ const COMMANDS: &[(&str, &str, bool)] = &[
     ("toggle-theme", "moon", false),
     ("shortcuts", "zap", false),
     ("settings", "settings", false),
+    ("delete-by-subject", "trash", false),
 ];
 
 /// How many places moved to lately come first in Move to.
@@ -325,6 +328,7 @@ impl Nimbra {
                 let (name, run) = match id {
                     "move-to" => (t!("palette-move-to"), PaletteRun::MoveMode),
                     "label" => (t!("palette-label"), PaletteRun::Labels),
+                    "delete-by-subject" => ("Delete threads whose subject contains…".to_string(), PaletteRun::DeleteBySubject),
                     "snooze" => (t!("palette-snooze"), PaletteRun::Command(id)),
                     // Says what it will do, by the setting it changes.
                     "reader-images" if self.settings.reader_images => {
@@ -333,7 +337,11 @@ impl Nimbra {
                     "reader-images" => (t!("palette-show-images"), PaletteRun::Command(id)),
                     _ => (crate::shortcuts::find(id)?.name(), PaletteRun::Command(id)),
                 };
-                let key = crate::shortcuts::label(id);
+                let key = if id == "delete-by-subject" {
+                    SharedString::default()
+                } else {
+                    crate::shortcuts::label(id)
+                };
                 Some((conversation, row(icon, name.to_string(), key, run)))
             })
             .partition(|(conversation, _)| *conversation);
@@ -575,6 +583,12 @@ impl Nimbra {
             PaletteRun::Search(words) => {
                 self.focus_search(cx);
                 self.search_for(&words, None, cx);
+            }
+            PaletteRun::DeleteBySubject => {
+                let query = self.palette_input.read(cx).text().to_string();
+                if !query.is_empty() {
+                    self.delete_threads_whose_subject_contains(&query, cx);
+                }
             }
             PaletteRun::MoveMode => {}
         }
