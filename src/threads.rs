@@ -254,6 +254,28 @@ impl Nimbra {
         .detach();
     }
 
+    /// Deletes every thread currently loaded whose subject contains `needle` (case-insensitive).
+    /// Collects the ids first, then hands them to `delete_forever`, so the usual per-account
+    /// grouping, offline queueing and permission flow apply.
+    pub(super) fn delete_threads_whose_subject_contains(
+        &mut self,
+        needle: &str,
+        cx: &mut Context<Self>,
+    ) {
+        let needle = needle.to_lowercase();
+        let ids: Vec<(String, String)> = self
+            .mails
+            .iter()
+            .filter(|m| m.subject.to_lowercase().contains(&needle))
+            .filter_map(|m| m.id.clone().map(|id| (id, self.account_of(m).to_string())))
+            .collect();
+        if ids.is_empty() {
+            self.notice = Some("No threads matched.".into());
+            cx.notify();
+            return;
+        }
+        self.delete_forever(ids, cx);
+    }
     /// A click on a row: plain opens it, a double-click opens it in its own window; ⌘ adds or
     /// removes it from the picked rows; Shift picks everything from the open row to this one.
     pub(super) fn click_row(
