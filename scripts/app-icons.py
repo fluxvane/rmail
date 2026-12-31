@@ -57,15 +57,11 @@ GROUPS = [("Flap", ["flap"]), ("Eclipse", ["eclipse"]), ("Light", ["corona", "gl
 # art's flap carries its shading and the rim is a hairline that tapers at its ends, so the
 # flap (flap-mark.svg) and a ring on the rim's circle (eclipse-ring.svg) take their place.
 TINTED = {}
-# The flap's outline, a filled shape, as Figma has it (the Chevron's fill on the square
-# boards, "Icon 1 · Square", node 7799:1020), and where it sits on the 1024 px canvas.
-FLAP_AT = (126.3887, 571.2797)
+# Folded envelope silhouette for the monochrome system appearances.
+FLAP_AT = (0, 0)
 FLAP_PATH = (
-    "M51.6713 7.4503L363.8413 148.8803C377.4313 154.9103 393.0213 154.8103 406.4713 148.6603"
-    "L715.4813 3.5903C733.6913 -5.1697 755.6013 2.6603 764.1613 20.9903"
-    "C772.5313 38.9103 765.3513 60.1903 747.7313 69.2703L412.9913 240.3903"
-    "C397.7013 248.2203 379.6513 248.4003 364.1613 240.8803L20.5213 73.8103"
-    "C2.6213 65.0903 -4.9587 43.7903 3.3913 25.6903C11.6813 7.7103 32.7113 -1.1997 51.6713 7.3803Z"
+    "M144 464L512 656L880 464V596L512 796L144 596Z"
+    "M144 642L366 762L144 826ZM880 642L658 762L880 826Z"
 )
 # The rim's circle in the art (centre, radius), the ring's width and where its ends sit.
 CENTRE, RADIUS, RING, END_Y = (507.5, 510.1), 278.5, 40, 636
